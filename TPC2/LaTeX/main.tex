@@ -161,7 +161,7 @@ Os valores de $L_d$ e de $T_s L$ são próximos, mas não iguais, porque a discr
 \clearpage
 
 % Ex 2 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\chapter{\texttt{Oservadores\_aula2\_2627.m}}
+\chapter{\texttt{Observadores\_aula2\_2627.m}}
 
 \textbf{TODO 1)} 
 
@@ -181,18 +181,17 @@ Os valores de $L_d$ e de $T_s L$ são próximos, mas não iguais, porque a discr
 \begin{tabular}{ccccc}\hline
 Polos $L$ & $L^T$ & $|e(8\,\text{s})|$ & $|x(8\,\text{s})|$ & $\max|u|$ [N$\cdot$m]\\\hline
 $-1$  & $[4\;\;6.05\;\;0.43\;\;1.11]$        & $0.105$             & $1.08$               & $3.01$\\
-$-2$  & $[8\;\;24.049\;\;3.302\;\;2.7318]$   & $0.000168$          & $0.0548$             & $2.82$\\
-$-5$  & $[20\;\;150.05\;\;51.068\;\;65.441]$ & $4.14\times10^{-14}$& $0.000389$           & $14.8$\\
+$-2$  & $[8\;\;24.05\;\;3.30\;\;2.73]$   & $0.000168$          & $0.0548$             & $2.82$\\
+$-5$  & $[20\;\;150.05\;\;51.07\;\;65.44]$ & $4.14\times10^{-14}$& $0.000389$           & $14.8$\\
 $-20$ & $[80\;\;2400\;\;3262\;\;16323]$      & $2.1\times10^{-17}$ & $2.0\times10^{-5}$   & $369$\\\hline
 \end{tabular}
 \end{table}
 
-\textbf{Observadores:}
 \begin{table}[H]\centering
 \caption{Efeito dos polos do observador (controlador em $\{-2\pm j,-2,-2\}$), em relação ao caso de referência ($-5$).}
 \label{tab:polosL}
 \small
-\begin{tabularx}{\textwidth}{p{2.7cm}XX}\hline
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright}X>{\raggedright\arraybackslash}X}\hline
 Comparação & Observador lento ($-1$) & Observador rápido ($-20$)\\\hline
 
 Erro de estimação &
@@ -218,7 +217,7 @@ Com $-1$, os polos do observador são os mais lentos e dominam a resposta: o con
 A bola afasta-se mais do centro, oscila e demora a estabilizar: aos 8~s ainda $|e|=0.105$ e $|x|=1.08$.
 
 \textbf{Observador rápido ($-20$):} o erro de estimação anula-se quase de imediato, mas o preço é um ganho $L$ enorme ($[80;\,2400;\,3262;\,16323]$).
-O erro inicial é amplificado, o que gera picos de binário de $369$~N$\cdot$m (contra $3$~N$\cdot$m com $-1$): o atuador saturaria e qualquer ruído na medida de $x$ seria fortemente amplificado. 
+O erro inicial é amplificado, o que gera picos de binário de $369$~N$\cdot$m, contra $14{,}8$~N$\cdot$m com $-5$: o atuador saturaria e qualquer ruído na medida de $x$ seria fortemente amplificado. 
 
 \textbf{Animação:} com $-1$, a bola estimada (vermelho tracejado) demora a
 alcançar a real (verde), e a viga inclina-se com base nessa estimativa

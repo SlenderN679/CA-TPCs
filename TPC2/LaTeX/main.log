@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.5)  15 NOV 2026 16:10
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.5)  18 NOV 2026 21:35
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -865,24 +865,9 @@ Package pdftex.def Info: img/logo.png  used on input line 161.
 
 {C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc} <./img/logo.png>]
 Cap\'{\i }tulo 2.
-
-Underfull \hbox (badness 10000) in paragraph at lines 213--213
-[]|\T1/lmr/m/n/10.95 Converge de-va-gar; ainda
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 213--213
-[]|\T1/lmr/m/n/10.95 Anula-se quase de ime-di-ato
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 213--213
-[]|\T1/lmr/m/n/10.95 Muito ele-vado: $[] \OMS/lmsy/m/n/10.95 j\OML/lmm/m/it/10.95 u\OMS/lmsy/m/n/10.95 j \OT1/lmr/m/n/10.95 =
- []
-
 File: img/logo.png Graphic file (type png)
 <use img/logo.png>
-Package pdftex.def Info: img/logo.png  used on input line 223.
+Package pdftex.def Info: img/logo.png  used on input line 227.
 (pdftex.def)             Requested size: 55.1767pt x 22.76228pt.
 [2
 
@@ -891,7 +876,7 @@ No file main.gls.
 No file main.acr.
 File: img/logo.png Graphic file (type png)
 <use img/logo.png>
-Package pdftex.def Info: img/logo.png  used on input line 529.
+Package pdftex.def Info: img/logo.png  used on input line 528.
 (pdftex.def)             Requested size: 55.1767pt x 22.76228pt.
 [3] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
@@ -905,16 +890,16 @@ L3 programming layer <2025-12-24>
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: C6FA71C5C39354A2E26694955F73442F;341.
+(rerunfilecheck)             Checksum: CB50E80E2611A4D5EC0C49ED97D3F2FC;346.
  ) 
 Here is how much of TeX's memory you used:
  25007 strings out of 467871
  449955 string characters out of 5418376
- 1727974 words of memory out of 5000000
+ 1727975 words of memory out of 5000000
  53483 multiletter control sequences out of 15000+600000
  667417 words of font info for 75 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 90i,16n,97p,2559b,1851s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,15n,97p,2559b,1851s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt8.pfb>
 Output written on main.pdf (3 pages, 284476 bytes).
 PDF statistics:

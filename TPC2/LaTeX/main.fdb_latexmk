@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1794759020.49119 "c:/Users/Geral/Documents/1-Mestrado/CA/Modulo2/CA-TPCs/TPC2/LaTeX/main.tex" "main.pdf" "main" 1794759021.79755 0
-  "C:/Users/Geral/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1794570499 80909 eab91d9745dd2edfd62a31d53cd5fe15 ""
+["pdflatex"] 1795037722.45201 "c:/Users/Geral/Documents/1-Mestrado/CA/Modulo2/CA-TPCs/TPC2/LaTeX/main.tex" "main.pdf" "main" 1795037723.68152 0
+  "C:/Users/Geral/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1794786375 80909 eab91d9745dd2edfd62a31d53cd5fe15 ""
   "C:/Users/Geral/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1793917765 13333487 715382355df889e3429faace046942cc ""
   "C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc" 1256929440 2375 baa924870cfb487815765f9094cf3728 ""
   "C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc" 1256929440 2405 5dcf2c1b967ee25cc46c58cd52244aed ""
@@ -164,14 +164,14 @@
   "C:/Users/Geral/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "C:/Users/Geral/AppData/Local/Programs/MiKTeX/tex/latex/xfor/xfor.sty" 1233849756 2689 44855b72da58344b1c1d9b3087bce6ca ""
   "C:/Users/Geral/AppData/Local/Programs/MiKTeX/tex/latex/xkeyval/xkeyval.sty" 1656236919 4937 4ce600ce9bd4ec84d0250eb6892fcf4f ""
-  "c:/Users/Geral/Documents/1-Mestrado/CA/Modulo2/CA-TPCs/TPC2/LaTeX/main.tex" 1794759020 17333 ee8ef3ae4c6167f70c8033d126c74ce6 ""
+  "c:/Users/Geral/Documents/1-Mestrado/CA/Modulo2/CA-TPCs/TPC2/LaTeX/main.tex" 1795037721 17384 1b48987d36274d8adb88b07cfd361a69 ""
   "img/logo.png" 1793917627 18032 48df65f2ce19aac733ea3e14a044fb67 ""
   "main.acr" 0 -1 0 ""
-  "main.aux" 1794759021 3348 b01ca4b684e3420127fdd757dad972d4 "pdflatex"
+  "main.aux" 1795037723 3350 1390bcb702fe77b5640faebc78c129c8 "pdflatex"
   "main.gls" 0 -1 0 ""
   "main.glsdefs" 1794308923 1120 5806c87e1f14fa9f5f9148788e90f68e ""
-  "main.out" 1794759021 341 c6fa71c5c39354a2e26694955f73442f "pdflatex"
-  "main.tex" 1794759020 17333 ee8ef3ae4c6167f70c8033d126c74ce6 ""
+  "main.out" 1795037723 346 cb50e80e2611a4d5ec0c49ed97d3f2fc "pdflatex"
+  "main.tex" 1795037721 17384 1b48987d36274d8adb88b07cfd361a69 ""
   "sty/dissert.sty" 1794411351 1806 77732b4f2113be46485ce2708ec64406 ""
   "sty/listing.sty" 1793917627 941 d5cbbd906b895dbc94e5342887349feb ""
   (generated)

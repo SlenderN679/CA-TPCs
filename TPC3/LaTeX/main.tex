@@ -1,0 +1,546 @@
+\documentclass[12pt]{report}
+\usepackage{./sty/dissert}% style
+\usepackage{comment}
+\usepackage{hyperref}
+\usepackage[acronym]{glossaries}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{lmodern}
+\usepackage[portuguese]{babel}
+\usepackage{indentfirst}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{needspace}
+
+\lstdefinestyle{codigo}{
+    basicstyle=\ttfamily\scriptsize,      
+    columns=fullflexible,                 
+    keepspaces=true,                      
+    keywordstyle=\color{blue!70!black}\bfseries,
+    commentstyle=\color{green!45!black}\itshape,
+    stringstyle=\color{red!65!black},
+    numbers=left, numberstyle=\tiny\color{gray}, numbersep=4pt,                        
+    frame=single,
+    framesep=2pt,                         
+    aboveskip=4pt, belowskip=2pt,         
+    xleftmargin=2pt, xrightmargin=2pt,    
+    rulecolor=\color{gray!40},
+    backgroundcolor=\color{gray!6},
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=2,                            
+    captionpos=b,
+    inputencoding=utf8,
+    extendedchars=true,
+    literate=
+        {á}{{\'a}}1 {à}{{\`a}}1 {â}{{\^a}}1 {ã}{{\~a}}1
+        {é}{{\'e}}1 {ê}{{\^e}}1
+        {í}{{\'i}}1
+        {ó}{{\'o}}1 {ô}{{\^o}}1 {õ}{{\~o}}1
+        {ú}{{\'u}}1 {ü}{{\"u}}1
+        {ç}{{\c{c}}}1
+        {Á}{{\'A}}1 {À}{{\`A}}1 {Â}{{\^A}}1 {Ã}{{\~A}}1
+        {É}{{\'E}}1 {Ê}{{\^E}}1
+        {Í}{{\'I}}1
+        {Ó}{{\'O}}1 {Ô}{{\^O}}1 {Õ}{{\~O}}1
+        {Ú}{{\'U}}1
+        {Ç}{{\c{C}}}1
+        {º}{{\textordmasculine}}1 {ª}{{\textordfeminine}}1
+        {°}{{\textdegree}}1 {€}{{\euro}}1
+}
+\lstset{style=codigo}
+\captionsetup[lstlisting]{skip=2pt}
+
+% Portuguese names
+\renewcommand{\lstlistingname}{Código}
+\renewcommand{\lstlistlistingname}{Lista de Códigos}
+\hypersetup{
+    colorlinks,
+    linkcolor={black!50!black},
+    citecolor={black!50!black},
+    urlcolor={black!80!black},
+    pdftitle={Escolha dos polos Hands-On},
+    pdfauthor={Nuno Costa PG63901, Fábio Alves PG63877},
+    pdfdisplaydoctitle=true
+}
+\titleclass{\chapter}{straight}   % chapter no longer starts a new page
+
+\titleformat{\chapter}{\LARGE}{\thechapter.}{20pt}{\LARGE\textbf}
+\titlespacing*{\chapter}{0pt}{12pt}{10pt}   % space before / after
+\renewcommand{\figurename}{Figura}
+\titleformat*{\section}{\large\bfseries}
+%
+\makeglossaries%
+ % ------------------- Document -----------------------------------------------------
+\begin{document}
+
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+%
+\setlength{\headheight}{28pt}   
+\pagestyle{fancy}
+\fancyhf{}                   
+
+% ---- Header ----
+\fancyhead[L]{\includegraphics[height=0.8cm]{img/logo.png}}
+\fancyhead[C]{Escolha dos polos Hands-On}
+\fancyhead[R]{CA - MEEIC}        
+
+% ---- Footer (rodapé) ----
+\fancyfoot[L]{Nuno Costa PG63901}
+\fancyfoot[C]{Página \thepage\ de \pageref{LastPage}}
+\fancyfoot[R]{Fábio Alves PG63877}
+
+% ---- Lines ----
+\renewcommand{\headrulewidth}{0.4pt}   
+\renewcommand{\footrulewidth}{0.4pt}  
+% --------------TRABALHO------------------
+\pagenumbering{arabic}
+
+% Ex 1 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Parte A %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{PARTE A: rapidez vs ruído}
+
+\noindent
+\begin{minipage}[t]{0.48\linewidth}
+\textbf{TODO A1)}
+
+\begin{lstlisting}[language=Matlab, caption={Ganhos do observador}, label={lst:L}]
+L = place(A.', C.', P{k}).';
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\textbf{TODO A2)}
+
+\begin{lstlisting}[language=Matlab, caption={Matrizes do observador}, label={lst:Aobs}]
+Aobs = A - L*C;  Bobs = [B L];
+\end{lstlisting}
+\end{minipage}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/rapidez vs ruido.pdf}
+        \captionsetup{justification=centering}
+        \caption{$x_1$ medido/estimado para os quatro conjuntos de polos.}
+        \label{fig:x1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/velocidade estimada.pdf}
+        \captionsetup{justification=centering}
+        \caption{$x_2$ (não medido) real/estimado para os quatro conjuntos de polos.}
+        \label{fig:x2}
+    \end{subfigure}
+    \caption{Resultados da simulação da Parte A}
+    \label{fig:ptA}
+\end{figure}
+
+\needspace{10\baselineskip}\textbf{Execução}
+
+\begin{table}[H]\centering\small
+\caption{Execução da Parte A: ganho, tempo de convergência (2\,\%) e RMSE após 2~s.}
+\label{tab:A}
+\begin{tabular}{lccccc}\hline
+Polos & $L_1$ & $L_2$ & $t_{2\%}$ [s] & RMSE $\hat x_1$ & RMSE $\hat x_2$\\\hline
+$1\times$ $(-1,-2)$    & 0  & 0    & 4.95 & 0.0324 & 0.0309\\
+$2\times$ $(-2,-4)$    & 3  & $-3$ & 1.79 & 0.0046 & 0.0049\\
+$5\times$ $(-5,-10)$   & 12 & 12   & 0.99 & 0.0118 & 0.0112\\
+$20\times$ $(-20,-40)$ & 57 & 627  & 0.37 & 0.0285 & 0.2818\\\hline
+\end{tabular}
+\end{table}
+
+\needspace{8\baselineskip}\textbf{Pense Nisto}
+
+\begin{lstlisting}[language=Matlab, caption={Respostas Q1}, label={lst:Q1}]
+% ---- Pense nisto (Ex 1) - responder nas linhas % R:
+%% Q1.1 Antes de executar: qual dos quatro observadores converge primeiro? E qual da a estimativa mais ruidosa?
+% R: O observador com pólos [-20 -40] converge mais rápido, mas é o que apresenta mais ruído na estimativa, pois segundo L(y-Cx^}), quando maior for o ganho L, mais sensível será ao ruído y.
+%% Q1.2 Com polos iguais aos da planta, L = 0. Porque? Que estimador se obtem?
+% R: Como L = T(p_d-p_c), quando os polos do observador são iguais aos da planta, o ganho L se torna zero, resultando em um estimador que não corrige a estimativa com base na medição.
+%% Q1.3 Porque e que a velocidade xh2 (nao medida) sofre muito mais com o ruido do que xh1?
+% R: x2^ é mais sensível ao ruído porque não é diretamente medido, e sua estimativa depende da correção feita com base em x1, que está sujeita a ruído y.
+%% Q1.4 Qual dos quatro escolherias? Relaciona com a regra dos 2 a 5x.
+% R: Escolheria o observador com polos [-2 -4], pois oferece um bom compromisso entre rapidez de convergência e robustez ao ruído, alinhando-se à regra dos 2 a 5x.
+\end{lstlisting}
+
+% Parte B %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{PARTE B: princípio da separação}
+
+\textbf{TODO B1)}
+
+\begin{lstlisting}[language=Matlab, caption={Controlabilidade e observabilidade}, label={lst:B1}]
+assert(rank(ctrb(A, B)) == n, 'O sistema nao e controlavel.');
+assert(rank(obsv(A, C)) == n, 'O sistema nao e observavel.');
+\end{lstlisting}
+
+\noindent
+\begin{minipage}[t]{0.24\linewidth}
+\textbf{TODO B2)}
+
+\begin{lstlisting}[language=Matlab, caption={Ganho do controlador}, label={lst:K}]
+K = acker(A, B, pK);
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\linewidth}
+\textbf{TODO B3)}
+
+\begin{lstlisting}[language=Matlab, caption={Ganho do observador}, label={lst:LB}]
+pL = cfg.fatorL * pK;
+L = acker(A', C', pL)';
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\linewidth}
+\textbf{TODO B4)}
+
+\begin{lstlisting}[language=Matlab, caption={Sistema aumentado}, label={lst:Acl}]
+Acl = [A, -B*K; L*C, A-B*K-L*C];
+\end{lstlisting}
+\end{minipage}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/separacao1.pdf}
+        \captionsetup{justification=centering}
+        \caption{fatorL $=1$}
+        \label{fig:sep1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/separacao.pdf}
+        \captionsetup{justification=centering}
+        \caption{fatorL $=3$}
+        \label{fig:sep3}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/separacao10.pdf}
+        \captionsetup{justification=centering}
+        \caption{fatorL $=10$}
+        \label{fig:sep10}
+    \end{subfigure}
+    \caption{$x_1$ e $u$: realimentação ideal $u=-Kx$ vs.\ com observador}
+    \label{fig:ptB}
+\end{figure}
+
+\needspace{10\baselineskip}\textbf{Execução}
+
+\begin{table}[H]\centering\small
+\caption{Execução da Parte B: $\operatorname{eig}(A)=\{5.70,\,0,\,-0.70\}$ (planta instável), $K=[-71\;\;-90\;\;14]$; realimentação ideal $u=-Kx$: $\max|u|=15.6$, $\max|x_1|=0.878$.}
+\label{tab:B}
+\begin{tabular}{ccccc}\hline
+fatorL & $L^T$ & $\operatorname{eig}(A_{cl})$ & $\max|u|$ & $\max|x_1|$\\\hline
+1  & $[100.3\;\;-54.7\;\;73.7]$      & $-10,\,-10,\,-2\pm2j,\,-2\pm2j$   & 8.78 & 3.01\\
+3  & $[3211\;\;-2444\;\;2491]$       & $-30,\,-10,\,-6\pm6j,\,-2\pm2j$   & 44.7 & 7.78\\
+10 & $[128674\;\;-101863\;\;102008]$ & $-100,\,-10,\,-20\pm20j,\,-2\pm2j$ & 578  & 15.8\\\hline
+\end{tabular}
+\end{table}
+
+\needspace{8\baselineskip}\textbf{Pense Nisto}
+
+\begin{lstlisting}[language=Matlab, caption={Respostas Q2}, label={lst:Q2}]
+% ---- Pense nisto (Ex 2) - responder nas linhas % R:
+%% Q2.1 Qual a ordem do sistema completo? Onde ficam os seus polos?
+% R: O sistema completo tem ordem 6, com 3 polos do controlador e 3 do observador.
+%% Q2.2 Com fatorL = 1 e fatorL = 10, o que esperas que aconteca a x1 e a u?
+% R: Com o fatorL = 1, o observador é tão lento quanto o controlador, resultando em uma resposta mais lenta e menos precisa.
+%    Com o fatorL = 10, o observador é muito mais rápido, mas o L fica muito maior, o que amplifica o erro inicial (peaking) e o ruído.
+%% Q2.3 O principio da separacao garante os polos. Garante tambem um bom transitorio?
+% R: O princípio da separação não garante um bom transiente, pois a escolha dos polos do observador influencia a dinâmica do sistema.
+\end{lstlisting}
+
+% Parte C %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{PARTE C: compensador}
+
+\textbf{TODO C1)}
+
+\begin{lstlisting}[language=Matlab, caption={Ganhos do controlador e do observador}, label={lst:C1}]
+K = acker(A, B, [-1.8 + 2.4j, -1.8 - 2.4j]);
+L = acker(A', C', cfg.polosL_C)';
+\end{lstlisting}
+
+\noindent
+\begin{minipage}[t]{0.55\linewidth}
+\textbf{TODO C2)}
+
+\begin{lstlisting}[language=Matlab, caption={Compensador $G_c(s)$}, label={lst:Gc}]
+Gc = tf(ss(A - B*K - L*C, L, K, 0));
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\linewidth}
+\textbf{TODO C3)}
+
+\begin{lstlisting}[language=Matlab, caption={Malha fechada}, label={lst:Tcl}]
+Tcl = feedback(Gp, Gc);
+\end{lstlisting}
+\end{minipage}
+
+\begin{figure}[htbp]
+    \centering
+    \makebox[\textwidth][c]{%
+    \begin{minipage}{1.3\textwidth}
+        \begin{subfigure}[b]{0.24\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{img/resposta a condicoes iniciais.pdf}
+            \captionsetup{justification=centering}
+            \caption{Resposta, $-8,-8$.}
+            \label{fig:ci8}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.24\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{img/resposta a condicoes iniciais1.pdf}
+            \captionsetup{justification=centering}
+            \caption{Resposta, $-3,-3$.}
+            \label{fig:ci3}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.24\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{img/polos.pdf}
+            \captionsetup{justification=centering}
+            \caption{Polos/zeros, $-8,-8$.}
+            \label{fig:pz8}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.24\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{img/polos1.pdf}
+            \captionsetup{justification=centering}
+            \caption{Polos/zeros, $-3,-3$.}
+            \label{fig:pz3}
+        \end{subfigure}
+    \end{minipage}}
+    \caption{Parte C: resposta a $x(0)=[1;0]$, $e(0)=[0.5;0]$ e polos/zeros da malha fechada, observador em $-8,-8$ e $-3,-3$}
+    \label{fig:ptC}
+\end{figure}
+
+\needspace{10\baselineskip}\textbf{Execução}
+
+\begin{table}[H]\centering\small
+\caption{Execução da Parte C: $K=[29.6\;\;3.6]$ (polos $-1.8\pm2.4j$).}
+\label{tab:C}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{cccc}\hline
+Polos $L$ & $L^T$ & $G_c(s)$ & Polinómio característico\\\hline
+$-8,-8$ & $[16\;\;84.6]$ & $\dfrac{778.2\,s+3691}{s^2+19.6\,s+151.2}$ & $s^4+19.6s^3+130.6s^2+374.4s+576$\\
+$-3,-3$ & $[6\;\;29.6]$  & $\dfrac{284.2\,s+1321}{s^2+9.6\,s+60.2}$   & $s^4+9.6s^3+39.6s^2+86.4s+81$\\\hline
+\end{tabular}
+\end{table}
+
+\needspace{8\baselineskip}\textbf{Pense Nisto}
+
+\begin{lstlisting}[language=Matlab, caption={Respostas Q3}, label={lst:Q3}]
+% ---- Pense nisto (Ex 3) - responder nas linhas % R:
+%% Q3.1 Porque e que, para L, e preciso usar acker e nao place?
+% R: Pois os polos do observador são repetidos.
+%% Q3.2 Qual a ordem do sistema completo e o polinomio caracteristico?
+% R: O sistema completo tem ordem 4, 2 polos do controlador e 2 polos do observador.
+%    O polinômio característico é dado por (s^2 + 3.6s + 9)(s^2 + 16s + 64) = s^4 + 19.6s^3 + 130.6s^2 + 374.4s + 576.
+%% Q3.3 Com polos do observador em -3, -3, o que muda na resposta do exercicio 3?
+% R: O observador é mais lento, resultando em uma resposta mais lenta e menos precisa, com maior erro de estimativa.
+\end{lstlisting}
+
+% Parte D %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{PARTE D: velocidade das rodas a partir do encoder}
+
+\noindent
+\begin{minipage}[t]{0.48\linewidth}
+\textbf{TODO D1)}
+
+\begin{lstlisting}[language=Matlab, caption={Ganho do observador}, label={lst:D1}]
+L = place(Ad', Cd', exp(P{k}*T))';
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\textbf{TODO D2)}
+
+\begin{lstlisting}[language=Matlab, caption={Observador preditor}, label={lst:D2}]
+xh = Ad*xh + L * (y(j) - Cd * xh);
+\end{lstlisting}
+\end{minipage}
+
+\textbf{Webots: TODOs 1 e 2)}
+
+\begin{lstlisting}[language=Matlab, caption={Controlador do Pioneer (observador\_pioneer.m)}, label={lst:wb}]
+GANHOS{k} = place(Ad', Cd', exp(POLOS{k}*T))';
+xh = Ad * xh + L * (y - Cd * xh);
+\end{lstlisting}
+
+\needspace{10\baselineskip}\textbf{Execução}
+
+\noindent
+\begin{minipage}[c]{0.42\linewidth}
+\centering
+\includegraphics[width=\linewidth]{img/velocidade da roda.pdf}
+\captionof{figure}{Velocidade da roda: real, observador e derivada da medida}
+\label{fig:ptD}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.55\linewidth}
+\centering\scriptsize
+\captionof{table}{Execução da Parte D: erro da velocidade estimada [rad/s].}
+\label{tab:D}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}\hline
+Observador & Polos & $L_1$ & $L_2$ & RMSE & Cruzeiro\\\hline
+lento            & $-2,-3$   & 0.154 & 0.177 & 1.664 & 0.266\\
+médio            & $-6,-8$   & 0.401 & 1.233 & 0.877 & 0.041\\
+rápido           & $-20,-25$ & 1.023 & 8.135 & \textbf{0.454} & 0.180\\
+dem. rápido      & $-80,-90$ & 1.867 & 27.22 & 0.789 & 0.732\\
+derivada         & --        & --    & --    & 0.932 & 0.888\\\hline
+\end{tabular}
+\end{minipage}
+
+\vspace{4pt}
+\needspace{8\baselineskip}\textbf{Pense Nisto}
+
+\begin{lstlisting}[language=Matlab, caption={Respostas Q4}, label={lst:Q4}]
+% ---- Pense nisto (Ex 4) - responder nas linhas % R:
+%% Q4.1 Com os polos 'da planta' em z = 1 (s = 0), o que deve ditar a rapidez do observador?
+% R: A rapidez do observador não pode ser ditada pela regra de 2 a 5x os polos da planta, pois estes são nulos.
+%    Deve-se gerir a rapidez do observador com base nas mudanças de velocidade do sistema.
+%% Q4.2 Porque erra o lento nas mudancas de velocidade e o demasiado rapido 'treme'?
+% R: O lento erra nas mudanças de velocidade porque não consegue acompanhar as variações rápidas, resultando em um atraso na estimativa.
+%    O demasiado rápido "treme" porque é muito sensível ao ruído da medição, amplificando pequenas flutuações e causando instabilidade na estimativa.
+%% Q4.3 Porque e que o observador estima melhor do que derivar a medida?
+% R: Pois a derivada da medida amplifica o ruído, enquanto o observador filtra o ruído.
+%% Q4.4 No Webots, o que ves com as teclas 1-4 e R confirma a tabela?
+% R: Sim. O RMSE no Webots segue a ordem da tabela (lento 1.71, medio 0.99, rapido 0.53,
+%    demasiado rapido 0.83 rad/s): o 1 atrasa-se, o 4 treme e o 3 e o melhor.
+\end{lstlisting}
+
+
+
+
+
+
+\if false
+>> aula3_handson_students('A')
+===== PARTE A: rapidez vs ruido =====
+eig(A) = [-1 -2]
+                                  L1             L2        ts_2pc     RMSE_x1      RMSE_x2 
+                              ___________    __________    ______    _________    _________
+
+    1x (igual a planta)       -6.6613e-16    4.4409e-16     4.95      0.032446      0.03092
+    2x                                  3            -3     1.79     0.0046027    0.0048753
+    5x                                 12            12     0.99      0.011844     0.011167
+    20x (demasiado rapido)             57           627     0.37      0.028459      0.28175
+
+>> aula3_handson_students('B')
+===== PARTE B: principio da separacao =====
+eig(A) = [5.702 4.42e-16 -0.7016]  (planta instavel)
+K = [-71 -90 14]
+L = [3211 -2444 2491]
+eig(Acl) = [-30 -10 -6-6i -6+6i -2-2i -2+2i]
+Em coordenadas [x; e]:
+          72          92         -14         -71         -90          14
+         -68         -86          15          71          90         -14
+           1           2           0           0           0           0
+           0           0           0           1       -3209       -3211
+           0           0           0           3        2448        2445
+           0           0           0           1       -2489       -2491
+
+max|u|: ideal = 15.6 ; com observador = 44.7 ; max|x1|: 0.878 vs 7.78
+
+>> aula3_handson_students('B', struct('fatorL',1))
+===== PARTE B: principio da separacao =====
+eig(A) = [5.702 4.42e-16 -0.7016]  (planta instavel)
+K = [-71 -90 14]
+L = [100.333 -54.6667 73.6667]
+eig(Acl) = [-10 -10 -2-2i -2+2i -2-2i -2+2i]
+Em coordenadas [x; e]:
+   72.0000   92.0000  -14.0000  -71.0000  -90.0000   14.0000
+  -68.0000  -86.0000   15.0000   71.0000   90.0000  -14.0000
+    1.0000    2.0000         0         0         0         0
+         0         0         0    1.0000  -98.3333 -100.3333
+         0         0         0    3.0000   58.6667   55.6667
+         0         0         0    1.0000  -71.6667  -73.6667
+
+max|u|: ideal = 15.6 ; com observador = 8.78 ; max|x1|: 0.878 vs 3.01
+
+>> aula3_handson_students('B', struct('fatorL',10))
+
+===== PARTE B: principio da separacao =====
+eig(A) = [5.702 4.42e-16 -0.7016]  (planta instavel)
+K = [-71 -90 14]
+L = [128674 -101863 102008]
+eig(Acl) = [-100 -20-20i -20+20i -10 -2-2i -2+2i]
+Em coordenadas [x; e]:
+   1.0e+05 *
+
+    0.0007    0.0009   -0.0001   -0.0007   -0.0009    0.0001
+   -0.0007   -0.0009    0.0001    0.0007    0.0009   -0.0001
+    0.0000    0.0000         0         0         0         0
+         0         0         0    0.0000   -1.2867   -1.2867
+         0         0         0    0.0000    1.0187    1.0186
+         0         0         0    0.0000   -1.0201   -1.0201
+
+max|u|: ideal = 15.6 ; com observador = 578 ; max|x1|: 0.878 vs 15.8
+
+>> aula3_handson_students('C')
+
+===== PARTE C: compensador =====
+K = [29.6 3.6] ; L = [16 84.6]
+Compensador:
+Gc =
+ 
+     778.2 s + 3691
+  --------------------
+  s^2 + 19.6 s + 151.2
+ 
+Continuous-time transfer function.
+Polinomio caracteristico da malha fechada: [1 19.6 130.6 374.4 576]
+
+
+>> aula3_handson_students('C', struct('polosL_C', [-3 -3]))
+
+===== PARTE C: compensador =====
+K = [29.6 3.6] ; L = [6 29.6]
+Compensador:
+Gc =
+ 
+    284.2 s + 1321
+  ------------------
+  s^2 + 9.6 s + 60.2
+ 
+Continuous-time transfer function.
+Polinomio caracteristico da malha fechada: [1 9.6 39.6 86.4 81]
+
+>> aula3_handson_students('D')
+
+===== PARTE D: velocidade das rodas a partir do encoder =====
+                          L1         L2       RMSE_total    ruido_cruzeiro
+                        _______    _______    __________    ______________
+
+    lento               0.15353    0.17734      1.6644         0.26622    
+    medio               0.40055      1.233     0.87671         0.04144    
+    rapido               1.0234     8.1346     0.45445          0.1799    
+    demasiado rapido     1.8666     27.216     0.78893         0.73195    
+    derivada direta         NaN        NaN     0.93154         0.88846  
+
+\fi
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}
