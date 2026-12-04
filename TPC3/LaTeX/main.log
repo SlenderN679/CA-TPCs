@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.5)  26 NOV 2026 18:40
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.5)  26 NOV 2026 22:21
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -720,10 +720,7 @@ File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) (C:\Users\Geral\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count379
-) (main.aux
-Package babel Info: 'portuguese' activates 'portuges' shorthands.
-(babel)             Reported on input line 17.
-)
+) (main.aux)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 80.
@@ -764,218 +761,27 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 48
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
 Package hyperref Info: Link coloring ON on input line 80.
- (main.out) (main.out)
 \@outlinefile=\write7
 \openout7 = `main.out'.
 
 
-*geometry* driver: auto-detecting
-*geometry* detected driver: pdftex
-*geometry* verbose mode - [ preamble ] result:
-* driver: pdftex
-* paper: <default>
-* layout: <same size as paper>
-* layoutoffset:(h,v)=(0.0pt,0.0pt)
-* modes: 
-* h-part:(L,W,R)=(90.3375pt, 433.62001pt, 90.3375pt)
-* v-part:(T,H,B)=(90.3375pt, 614.295pt, 90.3375pt)
-* \paperwidth=614.295pt
-* \paperheight=794.96999pt
-* \textwidth=433.62001pt
-* \textheight=614.295pt
-* \oddsidemargin=18.0675pt
-* \evensidemargin=18.0675pt
-* \topmargin=-18.9325pt
-* \headheight=12.0pt
-* \headsep=25.0pt
-* \topskip=12.0pt
-* \footskip=30.0pt
-* \marginparwidth=44.0pt
-* \marginparsep=10.0pt
-* \columnsep=10.0pt
-* \skip\footins=10.8pt plus 4.0pt minus 2.0pt
-* \hoffset=0.0pt
-* \voffset=0.0pt
-* \mag=1000
-* \@twocolumnfalse
-* \@twosidefalse
-* \@mparswitchfalse
-* \@reversemarginfalse
-* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+c:/Users/Geral/Documents/1-Mestrado/CA/Modulo2/CA-TPCs/TPC3/LaTeX/main.tex:80: I can't write on file `main.pdf'.
+(Press Enter to retry, or Control-C to exit; default file extension is `.pdf')
+Please type another file name for output
+c:/Users/Geral/Documents/1-Mestrado/CA/Modulo2/CA-TPCs/TPC3/LaTeX/main.tex:80: Emergency stop.
+<to be read again> 
+                   \edef 
+l.80 \begin{document}
+                     
+*** (job aborted, file error in nonstop mode)
 
-\c@lstlisting=\count386
-Package caption Info: Begin \AtBeginDocument code.
-Package caption Info: float package is loaded.
-Package caption Info: supertabular package is loaded.
-Package caption Info: End \AtBeginDocument code.
-(main.glsdefs)
-Cap\'{\i }tulo 1.
-(C:\Users\Geral\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
-File: lstlang1.sty 2025/11/14 1.11b listings language file
-)
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 113.
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 113.
- (C:\Users\Geral\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
-File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-<img/rapidez vs ruido.pdf, id=19, 1165.35374pt x 580.1675pt>
-File: img/rapidez vs ruido.pdf Graphic file (type pdf)
-<use img/rapidez vs ruido.pdf>
-Package pdftex.def Info: img/rapidez vs ruido.pdf  used on input line 129.
-(pdftex.def)             Requested size: 208.13574pt x 103.62004pt.
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 131.
- (C:\Users\Geral\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd
-File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 131.
- (C:\Users\Geral\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd
-File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 131.
- (C:\Users\Geral\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd
-File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 131.
- (C:\Users\Geral\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd
-File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 131.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 131.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 131.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 131.
- (C:\Users\Geral\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
-File: umsa.fd 2013/01/14 v3.01 AMS symbols A
-)
-LaTeX Font Info:    Trying to load font information for U+msb on input line 131.
- (C:\Users\Geral\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
-File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)
-<img/velocidade estimada.pdf, id=20, 1154.3125pt x 586.19pt>
-File: img/velocidade estimada.pdf Graphic file (type pdf)
-<use img/velocidade estimada.pdf>
-Package pdftex.def Info: img/velocidade estimada.pdf  used on input line 137.
-(pdftex.def)             Requested size: 208.13574pt x 105.69748pt.
-
-Cap\'{\i }tulo 2.
-<img/logo.png, id=21, 321.2pt x 132.495pt>
-File: img/logo.png Graphic file (type png)
-<use img/logo.png>
-Package pdftex.def Info: img/logo.png  used on input line 179.
-(pdftex.def)             Requested size: 55.1767pt x 22.76228pt.
-[1{C:/Users/Geral/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}
-
-\openout4 = `main.ist'.
-
-{C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc} <./img/logo.png> <./img/rapidez vs ruido.pdf> <./img/velocidade estimada.pdf>]
-LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <8> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 180.
-<img/separacao1.pdf, id=80, 662.475pt x 431.6125pt>
-File: img/separacao1.pdf Graphic file (type pdf)
-<use img/separacao1.pdf>
-Package pdftex.def Info: img/separacao1.pdf  used on input line 212.
-(pdftex.def)             Requested size: 138.76157pt x 90.4042pt.
-<img/separacao.pdf, id=81, 662.475pt x 431.6125pt>
-File: img/separacao.pdf Graphic file (type pdf)
-<use img/separacao.pdf>
-Package pdftex.def Info: img/separacao.pdf  used on input line 220.
-(pdftex.def)             Requested size: 138.76157pt x 90.4042pt.
-<img/separacao10.pdf, id=82, 667.49374pt x 431.6125pt>
-File: img/separacao10.pdf Graphic file (type pdf)
-<use img/separacao10.pdf>
-Package pdftex.def Info: img/separacao10.pdf  used on input line 228.
-(pdftex.def)             Requested size: 138.76157pt x 89.72586pt.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 233.
-
-Overfull \hbox (11.30276pt too wide) in paragraph at lines 242--248
- [][] 
- []
-
-Cap\'{\i }tulo 3.
-File: img/logo.png Graphic file (type png)
-<use img/logo.png>
-Package pdftex.def Info: img/logo.png  used on input line 268.
-(pdftex.def)             Requested size: 55.1767pt x 22.76228pt.
-[2 <./img/separacao1.pdf> <./img/separacao.pdf> <./img/separacao10.pdf>]
-<img/resposta a condicoes iniciais.pdf, id=146, 653.44125pt x 444.66125pt>
-File: img/resposta a condicoes iniciais.pdf Graphic file (type pdf)
-<use img/resposta a condicoes iniciais.pdf>
-Package pdftex.def Info: img/resposta a condicoes iniciais.pdf  used on input line 324.
-(pdftex.def)             Requested size: 135.29285pt x 92.06532pt.
-<img/resposta a condicoes iniciais1.pdf, id=147, 653.44125pt x 444.66125pt>
-File: img/resposta a condicoes iniciais1.pdf Graphic file (type pdf)
-<use img/resposta a condicoes iniciais1.pdf>
-Package pdftex.def Info: img/resposta a condicoes iniciais1.pdf  used on input line 324.
-(pdftex.def)             Requested size: 135.29285pt x 92.06532pt.
-<img/polos.pdf, id=148, 667.49374pt x 453.695pt>
-File: img/polos.pdf Graphic file (type pdf)
-<use img/polos.pdf>
-Package pdftex.def Info: img/polos.pdf  used on input line 324.
-(pdftex.def)             Requested size: 135.29285pt x 91.9558pt.
-<img/polos1.pdf, id=149, 667.49374pt x 453.695pt>
-File: img/polos1.pdf Graphic file (type pdf)
-<use img/polos1.pdf>
-Package pdftex.def Info: img/polos1.pdf  used on input line 324.
-(pdftex.def)             Requested size: 135.29285pt x 91.9558pt.
-
-Cap\'{\i }tulo 4.
-File: img/logo.png Graphic file (type png)
-<use img/logo.png>
-Package pdftex.def Info: img/logo.png  used on input line 374.
-(pdftex.def)             Requested size: 55.1767pt x 22.76228pt.
-[3 <./img/resposta a condicoes iniciais.pdf> <./img/resposta a condicoes iniciais1.pdf> <./img/polos.pdf> <./img/polos1.pdf>]
-<img/velocidade da roda.pdf, id=217, 657.45625pt x 441.65pt>
-File: img/velocidade da roda.pdf Graphic file (type pdf)
-<use img/velocidade da roda.pdf>
-Package pdftex.def Info: img/velocidade da roda.pdf  used on input line 386.
-(pdftex.def)             Requested size: 182.1196pt x 122.33356pt.
-
-
-Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 387.
-See the caption package documentation for explanation.
-
-
-Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 392.
-See the caption package documentation for explanation.
-
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 395.
-
-Package glossaries Warning: No \printglossary or \printglossaries found. 
-(Remove \makeglossaries if you don't want any glossaries.) 
-This document will not have a glossary.
-
-File: img/logo.png Graphic file (type png)
-<use img/logo.png>
-Package pdftex.def Info: img/logo.png  used on input line 546.
-(pdftex.def)             Requested size: 55.1767pt x 22.76228pt.
-[4 <./img/velocidade da roda.pdf>] 
-enddocument/afterlastpage (AED): lastpage setting LastPage.
-(main.aux)
- ***********
-LaTeX2e <2025-11-01>
-L3 programming layer <2025-12-24>
- ***********
-Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: DFF0D9656BA995B28088EE390F7C695A;863.
- ) 
+ 
 Here is how much of TeX's memory you used:
- 25178 strings out of 467871
- 453989 string characters out of 5418376
- 1599540 words of memory out of 5000000
- 53601 multiletter control sequences out of 15000+600000
- 674412 words of font info for 81 fonts, out of 8000000 for 9000
+ 23509 strings out of 467871
+ 431372 string characters out of 5418376
+ 908205 words of memory out of 5000000
+ 52089 multiletter control sequences out of 15000+600000
+ 631888 words of font info for 44 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 90i,16n,97p,2559b,1913s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx8.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt8.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtti10.pfb>
-Output written on main.pdf (4 pages, 1133765 bytes).
-PDF statistics:
- 360 PDF objects out of 1000 (max. 8388607)
- 86 named destinations out of 1000 (max. 500000)
- 88 words of extra memory for PDF output out of 10000 (max. 10000000)
-
+ 90i,1n,97p,2559b,397s stack positions out of 10000i,1000n,20000p,200000b,200000s
+c:/Users/Geral/Documents/1-Mestrado/CA/Modulo2/CA-TPCs/TPC3/LaTeX/main.tex:80:  ==> Fatal error occurred, no output PDF file produced!

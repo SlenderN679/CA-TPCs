@@ -1,0 +1,38 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/adept/pioneer3/protos/Pioneer3dx.proto"
+
+WorldInfo {
+  info [
+    "Observadores CA - Aula 3"
+    "Estimar a velocidade das rodas do Pioneer 3-DX a partir dos encoders."
+    "Teclas 1-4: polos do observador. Tecla R: ruido do encoder."
+  ]
+  title "Aula 3 - observador de velocidade"
+  basicTimeStep 32
+}
+Viewpoint {
+  orientation -0.3 0.3 0.905 1.67
+  position 0.1 -3.4 2.2
+  follow "Pioneer 3-DX"
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 8 8
+  floorAppearance PBRAppearance {
+    baseColor 0.22 0.24 0.28
+    roughness 1
+    metalness 0
+  }
+}
+Pioneer3dx {
+  translation 0 0 0.0975
+  controller "observador_pioneer"
+  supervisor TRUE
+}

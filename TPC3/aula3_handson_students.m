@@ -31,7 +31,7 @@ function r = parteA(cfg)
 fprintf('\n===== PARTE A: rapidez vs ruido =====\n');
 % ---- Pense nisto (Ex 1) - responder nas linhas % R:
 %% Q1.1 Antes de executar: qual dos quatro observadores converge primeiro? E qual da a estimativa mais ruidosa?
-    % R: O observador com pólos [-20 -40] converge mais rápido, mas é o que apresenta mais ruído na estimativa, pois segundo L(y-Cx^}), quando maior for o ganho L, mais sensível será ao ruído y.
+    % R: O observador com pólos [-20 -40] converge mais rápido, mas é o que apresenta mais ruído na estimativa, pois segundo L(y-Cx^), quando maior for o ganho L, mais sensível será ao ruído y.
 %% Q1.2 Com polos iguais aos da planta, L = 0. Porque? Que estimador se obtem?
     % R: Como L = T(p_d-p_c), quando os polos do observador são iguais aos da planta, o ganho L se torna zero, resultando em um estimador que não corrige a estimativa com base na medição.
 %% Q1.3 Porque e que a velocidade xh2 (nao medida) sofre muito mais com o ruido do que xh1?
@@ -209,7 +209,7 @@ fprintf('\n===== PARTE D: velocidade das rodas a partir do encoder =====\n');
     % R: Pois a derivada da medida amplifica o ruído, enquanto o observador filtra o ruído.
 %% Q4.4 No Webots, o que ves com as teclas 1-4 e R confirma a tabela?
     % R: Sim. O RMSE no Webots segue a ordem da tabela (lento 1.71, medio 0.99, rapido 0.53,
-    %    demasiado rapido 0.83 rad/s): o 1 atrasa-se, o 4 treme e o 3 e o melhor.
+    %    demasiado rapido 0.83 rad/s): o 1 atrasa-se, o 4 treme e o 3 é o melhor.
 T = 0.032;                               % passo do Webots (basicTimeStep = 32 ms)
 t = (0:T:24)'; N = numel(t);
 tau = 0.05;                              % atraso do motor (so na "planta")
