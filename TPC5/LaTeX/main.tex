@@ -1,0 +1,271 @@
+\documentclass[12pt]{report}
+\usepackage{./sty/dissert}% style
+\usepackage{comment}
+\usepackage{hyperref}
+\usepackage[acronym]{glossaries}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{lmodern}
+\usepackage[portuguese]{babel}
+\usepackage{indentfirst}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\definecolor{titulo}{RGB}{0,70,120}   % cor dos títulos 
+\definecolor{corEstado}{RGB}{0,90,180}    % azul: variáveis de estado
+\definecolor{corEntrada}{RGB}{200,80,0}   % laranja: entradas
+\newcommand{\xs}[1]{\textcolor{corEstado}{x_{#1}}}
+\newcommand{\us}[1]{\textcolor{corEntrada}{u_{#1}}}
+\definecolor{matlabsection}{RGB}{204,102,0}
+\lstdefinelanguage{MatlabSec}[]{Matlab}{%
+    morecomment=[l][\color{matlabsection}\bfseries]{\%\%}%
+}
+\lstdefinestyle{codigo}{
+    basicstyle=\ttfamily\scriptsize,      
+    columns=fullflexible,                 
+    keepspaces=true,                      
+    keywordstyle=\color{blue!70!black}\bfseries,
+    commentstyle=\color{green!45!black}\itshape,
+    stringstyle=\color{red!65!black},
+    numbers=left, numberstyle=\tiny\color{gray}, numbersep=4pt,                        
+    frame=single,
+    framesep=2pt,                         
+    aboveskip=4pt, belowskip=2pt,         
+    xleftmargin=2pt, xrightmargin=2pt,    
+    rulecolor=\color{gray!40},
+    backgroundcolor=\color{gray!6},
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=2,                            
+    captionpos=b,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+             {ã}{{\~a}}1 {õ}{{\~o}}1 {ç}{{\c{c}}}1 {â}{{\^a}}1 {ê}{{\^e}}1
+}
+\lstdefinestyle{saida}{
+    basicstyle=\ttfamily\scriptsize,
+    columns=fullflexible,
+    keepspaces=true,
+    frame=single,
+    framesep=2pt,
+    aboveskip=4pt, belowskip=2pt,
+    xleftmargin=2pt, xrightmargin=2pt,
+    rulecolor=\color{gray!40},
+    backgroundcolor=\color{gray!6},
+    breaklines=true,
+    showstringspaces=false,
+    captionpos=b
+}
+\lstset{style=codigo}
+\captionsetup[lstlisting]{skip=2pt}
+
+% Portuguese names
+\renewcommand{\lstlistingname}{Código}
+\renewcommand{\lstlistlistingname}{Lista de Códigos}
+\hypersetup{
+    colorlinks,
+    linkcolor={black!50!black},
+    citecolor={black!50!black},
+    urlcolor={black!80!black},
+    pdftitle={TPC: Filtro de Kalman (Aulas 1 e 2)},
+    pdfauthor={Nuno Costa PG63901, Fábio Alves PG63877},
+    pdfdisplaydoctitle=true
+}
+\titleclass{\chapter}{straight}   % chapter no longer starts a new page
+
+\titleformat{\chapter}{\Large}{\thechapter.}{16pt}{\Large\textbf}
+\titlespacing*{\chapter}{0pt}{10pt}{6pt}   % space before / after
+\renewcommand{\figurename}{Figura}
+\titleformat*{\section}{\bfseries}
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+
+% atalhos de notação
+\newcommand{\bm}[1]{\begin{bmatrix}#1\end{bmatrix}}
+\makeglossaries%
+
+% ------------------- Document -----------------------------------------------------
+\begin{document}
+
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+%
+\setlength{\headheight}{28pt}
+\pagestyle{fancy}
+\fancyhf{}
+
+% ---- Header ----
+\fancyhead[L]{\includegraphics[height=0.8cm]{img/logo.png}}
+\fancyhead[C]{Filtro de Kalman (Hands-on: Aulas 1 e 2)}
+\fancyhead[R]{CA - MEEIC}
+
+% ---- Footer (rodapé) ----
+\fancyfoot[L]{Nuno Costa PG63901}
+\fancyfoot[C]{Página \thepage\ de \pageref{LastPage}}
+\fancyfoot[R]{Fábio Alves PG63877}
+
+% ---- Lines ----
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+% --------------TRABALHO------------------
+\pagenumbering{arabic}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\captionsetup{font=small,skip=3pt}\setlength{\textfloatsep}{5pt}\setlength{\floatsep}{5pt}\setlength{\intextsep}{5pt}\setlength{\parskip}{1pt}
+
+% =====================================================================
+% Ex 1
+% =====================================================================
+\normalsize
+\chapter{Ex 1: Sala fechada -- qual é a temperatura?}
+
+\section*{À mão}
+
+\noindent\textbf{1) Média das 10 medidas:}
+\[
+\bar{x} = \frac{16.2 + 13.9 + 15.6 + 17.1 + 12.8 + 14.6 + 15.9 + 13.5 + 16.4 + 14.8}{10} = 15.08~^\circ\text{C}.
+\]
+
+\noindent\textbf{2) Média recursiva para $k=1,2,3$:}
+\[
+\begin{aligned}
+\hat{x}_1 &= \hat{x}_0 + 1(y_1 - \hat{x}_0) = 16.2~^\circ\text{C},\\
+\hat{x}_2 &= \hat{x}_1 + \frac{1}{2}(y_2 - \hat{x}_1) = 16.2 + \frac{1}{2}(13.9 - 16.2) = 15.05~^\circ\text{C},\\
+\hat{x}_3 &= \hat{x}_2 + \frac{1}{3}(y_3 - \hat{x}_2) = 15.05 + \frac{1}{3}(15.6 - 15.05) = 15.233~^\circ\text{C}.
+\end{aligned}
+\]
+Verificação com a média das 3 primeiras medidas:
+\[
+\bar{x}_3 = \frac{16.2 + 13.9 + 15.6}{3} = 15.233~^\circ\text{C}.
+\]
+
+\noindent\textbf{3) Variância e desvio-padrão ao fim de 10 medidas} ($R = \sigma^2 = 4~^\circ\text{C}^2$):
+\[
+P_{10} = \frac{R}{10} = \frac{4}{10} = 0.4~^\circ\text{C}^2, \qquad
+\sigma_{10} = \sqrt{P_{10}} = \sqrt{0.4} \approx 0.632~^\circ\text{C}.
+\]
+
+\noindent\textbf{4) Peso da medida nova:} As medidas novas pesam cada vez menos porque o filtro já acumula cada vez mais medições anteriores, logo cada nova amostra tem menor peso relativo ($L_k = 1/k$).
+
+\section*{MATLAB (Parte A)}
+
+\begin{lstlisting}[language=MatlabSec, caption={TODO A1: média recursiva ($L$, $\hat{x}$ e $P$).}, label={lst:A1}]
+% TODO: colar aqui o codigo de kalman_aula1_students('A')
+\end{lstlisting}
+
+\begin{lstlisting}[style=saida, caption={Execução: \texttt{kalman\_aula1\_students('A')}}, label={lst:outA}]
+% TODO: colar aqui o output do MATLAB
+\end{lstlisting}
+
+\needspace{3.5cm}
+\section*{Pense nisto}
+\begin{lstlisting}[language=MatlabSec, caption={Respostas Ex 1.}, label={lst:Q1}]
+%% 1.4 Porque e que a medida nova pesa cada vez menos?
+% R: As medidas pesam cada vez menos, pois o filtro contem ja cada vez mais medicoes, logo cada uma tem menor peso.
+%% Parte A.2 Porque e que L_k = 1/k e igual a P_{k-1}/(P_{k-1}+R)?
+% R: (Responder apos o Ex 2.)
+\end{lstlisting}
+
+% =====================================================================
+% Ex 2
+% =====================================================================
+\normalsize
+\chapter{Ex 2: Fusão de dois sensores}
+
+\section*{À mão}
+
+\noindent\textbf{1) Variâncias ($R_1$ e $R_2$):}
+\[
+R_1 = \sigma_1^2 = 0.1^2 = 0.01~\text{m}^2, \qquad
+R_2 = \sigma_2^2 = 0.05^2 = 0.0025~\text{m}^2.
+\]
+
+\noindent\textbf{2) Peso da medida nova, estimativa e variância:}
+\[
+\begin{aligned}
+L &= \frac{R_1}{R_1 + R_2} = \frac{0.01}{0.01 + 0.0025} = 0.8,\\
+\hat{x} &= y_1 + L(y_2 - y_1) = 2.1 + 0.8(2.0 - 2.1) = 2.02~\text{m},\\
+P &= (1 - L)R_1 = (1 - 0.8)\cdot 0.01 = 0.002~\text{m}^2.
+\end{aligned}
+\]
+
+\noindent\textbf{3) Verificação de $1/P = 1/\sigma_1^2 + 1/\sigma_2^2$:}
+\[
+\frac{1}{P} = \frac{1}{R_1} + \frac{1}{R_2} \iff \frac{1}{0.002} = \frac{1}{0.01} + \frac{1}{0.0025} \iff 500 = 100 + 400 \quad (\checkmark).
+\]
+O sensor infravermelho pesa mais (4 vezes mais), pois apresenta uma variância menor do que o sensor de ultrassons.
+
+\section*{MATLAB (Parte B)}
+
+\begin{lstlisting}[language=MatlabSec, caption={TODO B1: fusão de dois sensores.}, label={lst:B1}]
+% TODO: colar aqui o codigo de kalman_aula1_students('B')
+\end{lstlisting}
+
+\begin{lstlisting}[style=saida, caption={Execução: \texttt{kalman\_aula1\_students('B')}}, label={lst:outB}]
+% TODO: colar aqui o output do MATLAB
+\end{lstlisting}
+
+% =====================================================================
+% Ex 3
+% =====================================================================
+\normalsize
+\chapter{Ex 3: Ligamos o aquecedor}
+
+\section*{À mão}
+
+\noindent\textbf{1) Equações de previsão:}
+\[
+\hat{x}_k^- = A_d\,\hat{x}_{k-1} + B_d\,u_{k-1}, \qquad
+P_k^- = A_d^2\,P_{k-1} + Q.
+\]
+
+\noindent\textbf{2) Iterações $k=1$ e $k=2$} ($A_d=0.9$, $B_d=2$, $u=1$, $Q=0.5$, $R=4$, $\hat{x}_0=15$, $P_0=10$, $y_1=17.0$, $y_2=18.5$):
+
+\medskip
+\noindent\textit{Iteração $k=1$:}
+\[
+\begin{aligned}
+\hat{x}_1^- &= 0.9 \times 15 + 2 \times 1 = 15.5~^\circ\text{C},\\
+P_1^- &= 0.81 \times 10 + 0.5 = 8.6~^\circ\text{C}^2,\\
+L_1 &= \frac{8.6}{8.6 + 4} = 0.683,\\
+\hat{x}_1 &= 15.5 + 0.683(17.0 - 15.5) = 16.525~^\circ\text{C},\\
+P_1 &= (1 - 0.683) \times 8.6 = 2.726~^\circ\text{C}^2.
+\end{aligned}
+\]
+
+\noindent\textit{Iteração $k=2$:}
+\[
+\begin{aligned}
+\hat{x}_2^- &= 0.9 \times 16.525 + 2 \times 1 = 16.873~^\circ\text{C},\\
+P_2^- &= 0.81 \times 2.726 + 0.5 = 2.708~^\circ\text{C}^2,\\
+L_2 &= \frac{2.708}{2.708 + 4} = 0.404,\\
+\hat{x}_2 &= 16.873 + 0.404(18.5 - 16.873) = 17.530~^\circ\text{C},\\
+P_2 &= (1 - 0.404) \times 2.708 = 1.614~^\circ\text{C}^2.
+\end{aligned}
+\]
+
+\noindent\textit{Temperatura de equilíbrio do modelo:}
+\[
+x \;=\; 0.9\;x + 2 \quad \implies \quad x \;=\; \frac{2}{1 - 0.9} \;=\; 20~^\circ\text{C}.
+\]
+
+\section*{MATLAB (Parte C)}
+
+\begin{lstlisting}[language=MatlabSec, caption={TODO C1: filtro de Kalman 1D.}, label={lst:C1}]
+% TODO: colar aqui o codigo de kalman_aula1_students('C')
+\end{lstlisting}
+
+\section*{Webots (Aula 1): carro com GPS}
+
+\begin{lstlisting}[language=MatlabSec, caption={TODO W1--W2 em \texttt{kalman\_carro.m}.}, label={lst:W1}]
+% TODO: colar aqui o codigo de kalman_carro.m
+\end{lstlisting}
+
+\end{document}
