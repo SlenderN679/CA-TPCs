@@ -18,45 +18,54 @@
 \usepackage{needspace}
 \usepackage{array}
 \usepackage{multirow}
+\usepackage{subcaption}
 
+\definecolor{titulo}{RGB}{0,70,120}       % cor dos títulos
+\definecolor{corEstado}{RGB}{0,90,180}    % azul: variáveis de estado
+\definecolor{corEntrada}{RGB}{200,80,0}   % laranja: entradas
+\newcommand{\xs}[1]{\textcolor{corEstado}{x_{#1}}}
+\newcommand{\us}[1]{\textcolor{corEntrada}{u_{#1}}}
+
+% cores do editor do MATLAB
+\definecolor{mlKeyword}{RGB}{14,0,255}
+\definecolor{mlComment}{RGB}{34,139,34}
+\definecolor{mlString}{RGB}{167,9,245}
+
+\lstdefinelanguage{MatlabSec}[]{Matlab}{%
+    morecomment=[l][\color{mlComment}\bfseries]{\%\%}%   % secções: verde a negrito
+}
 \lstdefinestyle{codigo}{
-    basicstyle=\ttfamily\scriptsize,
+    basicstyle=\ttfamily\scriptsize\color{black},
     columns=fullflexible,
     keepspaces=true,
-    keywordstyle=\color{blue!70!black}\bfseries,
-    commentstyle=\color{green!45!black}\itshape,
-    stringstyle=\color{red!65!black},
+    keywordstyle=\color{mlKeyword},        % sem negrito, como no MATLAB
+    commentstyle=\color{mlComment},        % sem itálico
+    stringstyle=\color{mlString},
     numbers=left, numberstyle=\tiny\color{gray}, numbersep=4pt,
     frame=single,
     framesep=2pt,
     aboveskip=4pt, belowskip=2pt,
     xleftmargin=2pt, xrightmargin=2pt,
     rulecolor=\color{gray!40},
-    backgroundcolor=\color{gray!6},
+    backgroundcolor=\color{white},         % fundo branco, como o editor
     breaklines=true,
     showstringspaces=false,
     tabsize=2,
     captionpos=b,
-    inputencoding=utf8,
-    extendedchars=true,
-    literate=
-        {á}{{\'a}}1 {à}{{\`a}}1 {â}{{\^a}}1 {ã}{{\~a}}1
-        {é}{{\'e}}1 {ê}{{\^e}}1
-        {í}{{\'i}}1
-        {ó}{{\'o}}1 {ô}{{\^o}}1 {õ}{{\~o}}1
-        {ú}{{\'u}}1 {ü}{{\"u}}1
-        {ç}{{\c{c}}}1
-        {Á}{{\'A}}1 {À}{{\`A}}1 {Â}{{\^A}}1 {Ã}{{\~A}}1
-        {É}{{\'E}}1 {Ê}{{\^E}}1
-        {Í}{{\'I}}1
-        {Ó}{{\'O}}1 {Ô}{{\^O}}1 {Õ}{{\~O}}1
-        {Ú}{{\'U}}1
-        {Ç}{{\c{C}}}1
-        {º}{{\textordmasculine}}1 {ª}{{\textordfeminine}}1
-        {°}{{\textdegree}}1 {€}{{\euro}}1
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+             {ã}{{\~a}}1 {õ}{{\~o}}1 {ç}{{\c{c}}}1 {â}{{\^a}}1 {ê}{{\^e}}1
 }
 \lstset{style=codigo}
 \captionsetup[lstlisting]{skip=2pt}
+
+% saida da Command Window: sem cores, colunas fixas para alinhar as tabelas
+\lstdefinestyle{saida}{
+    language={}, basicstyle=\ttfamily\tiny, columns=fixed, keepspaces=true,
+    numbers=none, frame=single, framesep=2pt, rulecolor=\color{gray!40},
+    backgroundcolor=\color{gray!6}, aboveskip=4pt, belowskip=2pt,
+    xleftmargin=2pt, xrightmargin=2pt, breaklines=true, captionpos=b,
+    showstringspaces=false
+}
 
 % Portuguese names
 \renewcommand{\lstlistingname}{Código}
@@ -75,7 +84,8 @@
 \titleformat{\chapter}{\Large}{\thechapter.}{16pt}{\Large\textbf}
 \titlespacing*{\chapter}{0pt}{10pt}{6pt}   % space before / after
 \renewcommand{\figurename}{Figura}
-\titleformat*{\section}{\large\bfseries}
+\titleformat*{\section}{\bfseries}
+\titlespacing*{\section}{0pt}{4pt}{2pt}
 
 % atalhos de notação
 \newcommand{\bm}[1]{\begin{bmatrix}#1\end{bmatrix}}
@@ -109,82 +119,157 @@
 \renewcommand{\footrulewidth}{0.4pt}
 % --------------TRABALHO------------------
 \pagenumbering{arabic}
-\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\captionsetup{font=small,skip=3pt}\setlength{\textfloatsep}{5pt}\setlength{\floatsep}{5pt}\setlength{\intextsep}{5pt}\setlength{\parskip}{1pt}
 
-% Ex 1 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% =====================================================================
+% Ex 1
+% =====================================================================
+\normalsize
 \chapter{Ex 1: observador de ordem mínima (Ogata 10-8)}
 
-\noindent Dados: $A=\bm{0&1&0\\0&0&1\\-6&-11&-6}$, $B=\bm{0\\0\\1}$, $C=\bm{1&0&0}$, $y=x_1$, polos do observador $\{-2 \pm j2\sqrt{3},-6\}$ e $K=\bm{90&29&4}$.
+\section*{À mão}
 
-\medskip
 \noindent\textbf{1) Partição} ($x_a=x_1$, $x_b=[x_2\;\;x_3]^T$):
 \[
-\Aaa=0,\ \Aab=\bm{1&0},\ \Ba=0,\ \Aba=\bm{0\\-6},\ \Abb=\bm{0&1\\-11&-6},\ \Bb=\bm{0\\1}.
+\Aaa=0,\ \Aab=\bm{1&0},\ \Aba=\bm{0\\-6},\ \Abb=\bm{0&1\\-11&-6},\ \Ba=0,\ \Bb=\bm{0\\1}.
 \]
 
 \noindent\textbf{2) Observabilidade:}
-$\mathcal{O}=\bm{\Aab\\ \Aab\Abb}=\bm{1&0\\0&1}=I_2$, $\det\mathcal{O}=1\neq0$, logo $\operatorname{rank}=2=n-1$ e $(\Abb,\Aab)$ é observável.
+$\mathcal{O}=\bm{\Aab\\ \Aab\Abb}=\bm{1&0\\0&1}=I_2$, logo $\operatorname{rank}\mathcal{O}=2=n-1$ e $(\Abb,\Aab)$ é observável.
 
 \medskip
-\noindent\textbf{3) Ganho $L$} (Ackermann): $p_d(s)=(s+10)^2=s^2+20s+100$, logo $p_d(\Abb)=\Abb^2+20\Abb+100I$:
+\noindent\textbf{3) Ganho $L$} (Ackermann), com $p_d(s)=(s+10)^2=s^2+20s+100$:
 \[
-\begin{aligned}
-p_d(\Abb)&=\bm{-11&-6\\66&25}+\bm{0&20\\-220&-120}+\bm{100&0\\0&100}=\bm{89&14\\-154&5},\\
-L&=p_d(\Abb)\,\mathcal{O}^{-1}\bm{0\\1}=\bm{89&14\\-154&5}\bm{1&0\\0&1}\bm{0\\1}=\bm{14\\5}.
-\end{aligned}
+p_d(\Abb)=\Abb^2+20\Abb+100I=\bm{-11&-6\\66&25}+\bm{0&20\\-220&-120}+100I=\bm{89&14\\-154&5},
+\]
+logo $L=p_d(\Abb)\,\mathcal{O}^{-1}\bm{0\\1}=\bm{89&14\\-154&5}\bm{1&0\\0&1}\bm{0\\1}=\bm{14\\5}$.
+
+\noindent\textbf{4) Matrizes do observador} ($\hat\eta=\hat x_b-Ly$):
+\[
+\At=\Abb-L\Aab=\bm{-14&1\\-16&-6},\quad
+\Bt=\At L+\Aba-L\Aaa=\bm{-191\\-260},\quad
+\Ft=\Bb-L\Ba=\bm{0\\1}.
 \]
 
-\noindent\textbf{4) Matrizes do observador} ($\hat\eta=\hat x_b-Lx_a$):
-\[
-\begin{aligned}
-\At&=\Abb-L\Aab=\bm{-14&1\\-16&-6},\\
-\Bt&=\At L+\Aba-L\Aaa=\bm{-191\\-254}-\bm{0\\-6}=\bm{-191\\-260},\\
-\Ft&=\Bb-L\Ba=\bm{0\\1}.
-\end{aligned}
-\]
-O observador implementável (sem derivar $y$) é $\dot{\hat\eta}=\At\hat\eta+\Bt y+\Ft u$, com $\hat x_b=\hat\eta+Ly$.
+\section*{MATLAB (Parte A)}
 
-% Ex 2 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{lstlisting}[language=MatlabSec, caption={TODO A1--A3: partição, ganho por dualidade e matrizes do observador.}, label={lst:A}]
+Aaa = [A(1,1)];  Aab = [A(1,2) A(1,3)];   
+Aba = [A(2,1); A(3,1)];  Abb = [A(2,2) A(2,3); A(3,2) A(3,3)];
+Ba  = [B(1)];  Bb  = [B(2); B(3)];
+L = acker(Abb', Aab', cfg.polosObsA)';  
+Atil = Abb - L*Aab;          
+Btil = Atil*L + Aba - L*Aaa;  
+Ftil = Bb - L*Ba;   
+\end{lstlisting}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[style=saida, caption={Execução: \texttt{aula4\_handson\_students('A')}}, label={lst:outA}]
+===== PARTE A: observador de ordem minima (Ogata 10-8) =====
+L = [14 5]
+Atil = [-14 1;-16 -6]
+Btil = [-191 -260]
+Ftil = [0 1]
+Ordem completa: Lf = [24 145 -140] (3 polos, 3 integradores)
+max|u| (cada observador na sua malha): ordem minima = 90.0 ; ordem completa = 154.9
+Polos da malha fechada (ordem minima): [-10 -10 -6 -2-3.464i -2+3.464i]
+\end{lstlisting}
+\end{minipage}
+
+\noindent
+\begin{minipage}[c]{0.48\linewidth}
+O MATLAB confirma $L$, $\At$, $\Bt$ e $\Ft$. O observador de ordem completa equivalente tem $L_f=[24\;\;145\;\;-140]^T$ (3 integradores). Polos da malha fechada com a ordem mínima: $\{-10,-10,-6,-2\pm j3.464\}$. Esforço de controlo: $\max|u|=90.0$ (ordem mínima) contra $154.9$ (ordem completa).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth]{img/ordem minima vs ordem completa.pdf}
+\captionof{figure}{Parte A: real, ordem mínima e completa.}\label{fig:A}
+\end{minipage}
+
+
+\section*{Pense nisto}
+\begin{lstlisting}[language=MatlabSec, caption={Respostas Q1.}, label={lst:Q1}]
+%% Q1.1 Porque e que o observador e de 2.a ordem se o sistema e de 3.a ordem?
+% R: Pois é possível medir uma das variáveis de estado (x1), logo só é necessário estimar as outras duas (x2 e x3).
+%% Q1.2 (a mao) Quanto vale L? E Atil, Btil, Ftil?
+% R: L = [14 5]; Atil = [-14 1; -16 -6]; Btil = [-191 -260]; Ftil = [0 1].
+%% Q1.3 Na figura, o que distingue logo de inicio a ordem minima da ordem completa?
+% R: Na ordem mínima x1_hat = y desde o início, mas na ordem completa x1_hat parte de 0 e esse erro
+%    passa para x2_hat e x3_hat, causando um pico inicial.
+\end{lstlisting}
+
+% =====================================================================
+% Ex 2
+% =====================================================================
+\normalsize
 \chapter{Ex 2: sensor com ruído}
 
-\noindent Mesmo sistema, com $y=x_1+v$ ($\sigma=0.01$). Observadores: $O_1$ de ordem completa $\{-10,-10,-10\}$, $O_2$ de ordem mínima $\{-10,-10\}$ e $O_3$ de ordem mínima $\{-4,-4\}$.
+\section*{À mão}
+
+\noindent\textbf{Previsão (Q2.1):} o observador de ordem mínima será mais afetado pelo ruído, pois ele depende da saída medida diretamente. O ruído entra diretamente nas estimativas, sem passar por um integrador ($\hat x_2$ recebe $14v$). No de ordem completa todas as estimativas passam por integradores.
 
 \medskip
-\noindent\textbf{Q2.1) Previsão:} o mais ruidoso será o de ordem mínima, pois $y=x_1+v$ e $\hat x_b=\hat\eta+Ly$: o ruído $v$ entra diretamente na estimativa, sem passar por um integrador (no de ordem completa todas as estimativas passam por integradores).
-
 \noindent\textbf{Ganho $L$ para $\{-4,-4\}$:}
 \[
 \begin{aligned}
-\det(sI-\Abb+L\Aab)&=\begin{vmatrix}s+l_1&-1\\l_2-11&s+6\end{vmatrix}=s^2+(l_1-6)s+(l_2+11-6l_1)\\
-&\overset{!}{=}(s+4)^2=s^2+8s+16
+\det(sI-\Abb+L\Aab)&=\begin{vmatrix}s+l_1&-1\\11+l_2&s+6\end{vmatrix}=s^2+(l_1+6)s+(6l_1+11+l_2)\overset{!}{=}s^2+8s+16\\
+&\Rightarrow\ l_1+6=8,\quad 6l_1+11+l_2=16\ \Rightarrow\ L=\bm{2\\-7}.
 \end{aligned}
 \]
-\[
-\Rightarrow\ \begin{cases}l_1+6=8\\ l_2+11+6l_1=16\end{cases}\Rightarrow\ \begin{cases}l_1=2\\ l_2=-7\end{cases}\Rightarrow\ L=\bm{2\\-7}.
-\]
 
-% Ex 3 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{MATLAB (Parte B, sem TODO)}
+
+\begin{lstlisting}[style=saida, caption={Execução: \texttt{aula4\_handson\_students('B')}}, label={lst:outB}]
+===== PARTE B: ruido no sensor - ordem minima vs ordem completa =====
+                                     RMSE_x1      RMSE_x2      RMSE_x3     std_u
+                                    _________    _________    _________    ______
+    ordem completa (-10,-10,-10)    0.0013225    0.0070085    0.0087978    1.1225
+    ordem minima (-10,-10)           0.010043      0.14104     0.052131    5.3315
+    ordem minima (-4,-4)             0.010043     0.020247     0.070407    1.6759
+\end{lstlisting}
+
+\noindent A previsão confirma-se: com os mesmos polos, o RMSE de $\hat x_2$ na ordem mínima é $20\times$ o da ordem completa, e o RMSE de $\hat x_1$ é o próprio ruído ($\approx\sigma$), porque $\hat x_1=y$.
+
+\vspace{4pt}
+
+\noindent
+\begin{minipage}[t]{0.51\linewidth}\small
+\section*{Pense nisto}
+\begin{lstlisting}[language=MatlabSec, caption={Respostas Q2.}, label={lst:Q2}]
+%% Q2.1 Antes de executar: qual dos dois observadores (completo ou minimo) sera mais afetado pelo ruido?
+% R: O observador de ordem mínima será mais afetado pelo ruído, pois ele depende da saída medida diretamente.
+%% Q2.2 Porque e que, com polos em -4, -4, o observador de ordem minima fica menos ruidoso?
+% R: Com os polos mais próximos da origem, o observador de ordem mínima tem uma resposta mais lenta, o que ajuda a filtrar o ruído.
+%% Q2.3 Quando escolher o de ordem completa?
+% R: O observador de ordem completa deve ser escolhido quando a medida tem ruído significativo, pois na ordem completa todas as estimativas são filtradas por integradores.
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\centering
+\vspace{0pt}
+\includegraphics[width=\linewidth]{img/ruido no sensor.pdf}
+\captionof{figure}{Parte B: erro de $\hat x_2$ e $u$.}\label{fig:B}
+\end{minipage}
+% =====================================================================
+% Ex 3
+% =====================================================================
+\normalsize
 \chapter{Ex 3: regulador com observador de ordem mínima (Ogata 10-12)}
 
-\noindent $G(s)=\dfrac{10(s+2)}{s(s+4)(s+6)}$: $A=\bm{0&1&0\\0&0&1\\0&-24&-10}$, $B=\bm{0\\10\\-80}$, $C=\bm{1&0&0}$. Polos do regulador $\{-1\pm j2,\,-5\}$; polos do observador $\{-10,-10\}$ e, depois, $\{-4.5,-4.5\}$; $x(0)=[1\;0\;0]^T$, $e(0)=[1\;0]^T$. Partição: $\Aab=\bm{1&0}$, $\Abb=\bm{0&1\\-24&-10}$.
+\section*{À mão}
 
-\medskip
-\noindent\textbf{Q3.1) Polinómio característico:} a malha fechada tem $5$ polos (3 do regulador e 2 do observador):
+\noindent\textbf{1) Equação característica (Q3.1):} pelo princípio da separação, $|sI-A+BK|\cdot|sI-\Abb+L\Aab|=0$, com 5 polos (3 do regulador e 2 do observador):
 \[
 p(s)=(s^2+2s+5)(s+5)(s+10)^2=s^5+27s^4+255s^3+1025s^2+2000s+2500.
 \]
-Com o observador em $\{-4.5,-4.5\}$ troca-se $(s+10)^2$ por $(s+4.5)^2$.
 
-\medskip
-\noindent\textbf{Ganho $K$:} $p_{reg}(s)=(s^2+2s+5)(s+5)=s^3+7s^2+15s+25$ e
+\noindent\textbf{2) Ganho $K$:} com $p_{reg}(s)=(s^2+2s+5)(s+5)=s^3+7s^2+15s+25$ e
 \[
-\det\!\big(sI-(A-BK)\big)=s^3+(10k_2-80k_3+10)s^2+(10k_1+20k_2-240k_3+24)s+20k_1 .
+\begin{aligned}\det\!\big(sI-(A-BK)\big)=s^3&+(10k_2-80k_3+10)s^2\\&+(10k_1+20k_2-240k_3+24)s+20k_1,\end{aligned}
 \]
-Igualando coeficientes: $k_1=1.25$, $k_2=1.25$, $k_3=0.19375$, logo
-\[K=\bm{1.25&1.25&0.19375}=\bm{K_a&K_b},\qquad K_a=1.25,\quad K_b=\bm{1.25&0.19375}.\]
+igualando coeficientes: $K=\bm{1.25&1.25&0.19375}=\bm{K_a&K_b}$.
 
 \medskip
-\noindent\textbf{Ganho $L$} (Ackermann, com $\mathcal{O}=I_2$): $L=p_d(\Abb)\bm{0\\1}$.
+\noindent\textbf{3) Ganho $L$} (Ackermann, com $\mathcal{O}=I_2$, logo $L=p_d(\Abb)\,[0\;\;1]^T$):
 \[
 \begin{aligned}
 \{-10,-10\}:&\ p_d(\Abb)=\Abb^2+20\Abb+100I=\bm{76&10\\-240&-24}\ \Rightarrow\ L_1=\bm{10\\-24},\\
@@ -192,52 +277,188 @@ Igualando coeficientes: $k_1=1.25$, $k_2=1.25$, $k_3=0.19375$, logo
 \end{aligned}
 \]
 
-\noindent\textbf{Sistema aumentado $[x;\,e]$:} com $u=-K\hat x$ e $\hat x=[x_a;\;x_b-e]$, tem-se $\dot x=(A-BK)x+BK_b\,e$ e $\dot e=(\Abb-L\Aab)e$, ou seja
+\noindent\textbf{4) Sistema aumentado $[x;\,e]$:} com $u=-K\hat x$ e $\hat x_b=x_b-e$, tem-se $\dot x=(A-BK)x+BK_b\,e$ e $\dot e=(\Abb-L\Aab)e$:
 \[
 \bm{\dot x\\\dot e}=\bm{A-BK&BK_b\\0&\Abb-L\Aab}\bm{x\\e},
 \]
 \[
 A-BK=\bm{0&1&0\\-12.5&-12.5&-0.9375\\100&76&5.5},\qquad
-BK_b=\bm{0&0\\12.5&1.9375\\-100&-15.5}.
+BK_b=\bm{0&0\\12.5&1.9375\\-100&-15.5},
 \]
-Para $\{-10,-10\}$: $\Abb-L_1\Aab=\bm{-10&1\\0&-10}$. Para $\{-4.5,-4.5\}$: $\Abb-L_2\Aab=\bm{1&1\\-30.25&-10}$.
+\[
+\Abb-L_1\Aab=\bm{-10&1\\0&-10},\qquad
+\Abb-L_2\Aab=\bm{1&1\\-30.25&-10}.
+\]
 
-% Ex 4 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\chapter{Ex 4: bola-na-viga com observador de ordem reduzida}
+\section*{MATLAB (Parte C)}
 
-\noindent Polos do regulador $\{-2\pm j,\,-2,\,-2\}$ e do observador $\{-5,-5,-5\}$; mede-se só $x_1$ (posição da bola).
+\begin{lstlisting}[language=MatlabSec, caption={TODO C1--C3: ganhos, compensador e matriz {[x; e]}.}, label={lst:C}]
+K  = acker(A, B, [-1+2i -1-2i -5]);       Ka = K(1);  Kb = K(2:3);
+L  = acker(Abb', Aab', casos{c})';
+Ac = Atil - Ftil*Kb;   Bc = Btil - Ftil*(Ka+Kb*L);   Cc = -Kb;   Dc = -(Ka+Kb*L);
+AA = [A-B*K  B*Kb; zeros(2,3)  Abb-L*Aab];
+\end{lstlisting}
 
-\medskip
-\noindent\textbf{1) Ordem e partição:} ordem $=n-m=4-1=3$, com $x_a=x_1$ e $x_b=[x_2\;\;x_3\;\;x_4]^T$.
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[style=saida, caption={Execução: \texttt{aula4\_handson\_students('C')}}, label={lst:outC}]
+===== PARTE C: regulador com observador de ordem minima (Ogata 10-12) =====
+Polos do observador [-10 -10]: L = [10 -24]
+   Gc(s) = ( 9.1 s^2 + 73.5 s + 125) / ( s^2 + 17 s - 30)
+   polos de Gc: [-18.61 1.612]  <-- controlador INSTAVEL
+   polos da malha fechada: [-10 -10 -5 -1-2i -1+2i]
+Polos do observador [-4.5 -4.5]: L = [-1 6.25]
+   Gc(s) = ( 1.2109 s^2 + 11.2125 s + 25.3125) / ( s^2 + 6 s + 2.1406)
+   polos de Gc: [-5.619 -0.381]  (controlador estavel)
+   polos da malha fechada: [-5 -4.5-7.233e-08i -4.5+7.233e-08i -1-2i -1+2i]
+K = [1.25 1.25 0.19375]
+\end{lstlisting}
+\end{minipage}
 
-\noindent\textbf{2) Dimensões:} $\Aab$ é $1\times3$, $\Abb$ é $3\times3$ e $L$ é $3\times1$.
+\begin{table}[H]\centering\small
+\caption{Parte C: compensador $G_c(s)=U(s)/(-Y(s))$ para os dois observadores.}
+\label{tab:C}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{cccc}\hline
+Observador & $L^T$ & $G_c(s)$ & Polos de $G_c$\\\hline
+$\{-10,-10\}$   & $[10\;\;-24]$  & $\dfrac{9.1s^2+73.5s+125}{s^2+17s-30}$ & $-18.61,\ \mathbf{+1.61}$ (instável)\\
+$\{-4.5,-4.5\}$ & $[-1\;\;6.25]$ & $\dfrac{1.211s^2+11.21s+25.31}{s^2+6s+2.141}$ & $-5.62,\ -0.38$ (estável)\\\hline
+\end{tabular}
+\end{table}
 
-% Ex 5 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\noindent Polos da malha fechada: $\{-1\pm j2,-5,-10,-10\}$ e $\{-1\pm j2,-5,-4.5,-4.5\}$: a união dos do regulador e do observador.
+
+\vspace{4pt}
+
+\noindent
+\begin{minipage}[t]{0.5\linewidth}\small
+\section*{Pense nisto}
+\begin{lstlisting}[language=MatlabSec, caption={Respostas Q3.}, label={lst:Q3}]
+%% Q3.1 (a mao) Qual a equacao caracteristica da malha fechada? Quantos polos tem?
+% R: s^5 + 27s^4 + 255s^3 + 1025s^2 + 2000s + 2500 = 0: tem 5 polos.
+%% Q3.2 Com o observador em -10, -10 o compensador Gc(s) tem um polo em +1.61. A malha fechada e estavel?
+% R: Sim, pois o polo instável do compensador não afeta a estabilidade da malha fechada.
+%% Q3.3 O que se perde ao passar para -4.5, -4.5?
+% R: A resposta do sistema passa a ser mais lenta, mas o compensador fica estável.
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\centering
+\vspace{0pt}
+\includegraphics[width=\linewidth]{img/resposta a condicoes iniciais.pdf}
+\captionof{figure}{Parte C: resposta a $x(0)=[1;0;0]$, $e(0)=[1;0]$.}\label{fig:C}
+\end{minipage}
+
+% =====================================================================
+% Ex 4
+% =====================================================================
+\normalsize
+\chapter{Ex 4: bola-na-viga com ordem reduzida}
+
+\section*{À mão}
+
+\noindent\textbf{1) Ordem e partição:} ordem $=n-m=4-1=3$, com $x_a=x_1$ e $x_b=[x_2\;\;x_3\;\;x_4]^T$.\\
+\textbf{2) Dimensões:} $\Aab$ é $1\times3$, $\Abb$ é $3\times3$ e $L$ é $3\times1$.
+
+\section*{MATLAB (Parte D)}
+
+\begin{lstlisting}[language=MatlabSec, caption={TODO D1--D3: partição, ganho e matrizes do observador.}, label={lst:D}]
+Aaa = A(1,1);  Aab = A(1,2:4);  Aba = A(2:4,1);  Abb = A(2:4,2:4);  Ba = B(1);  Bb = B(2:4);
+Lr   = acker(Abb', Aab', cfg.polosObsD)';
+Atil = Abb - Lr*Aab;   Btil = Atil*Lr + Aba - Lr*Aaa;   Ftil = Bb - Lr*Ba;
+\end{lstlisting}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[style=saida, caption={Execução: \texttt{aula4\_handson\_students('D')}}, label={lst:outD}]
+===== PARTE D: bola-na-viga com observador de ordem reduzida =====
+K = [-6.0409 -7.342 -50.116 -16.006]
+Lr = [15 7.6503 12.817]
+max|u|: ordem reduzida = 10.52 N.m ; ordem completa (aula 2) = 14.81 N.m
+Integradores do observador: ordem reduzida = 3 ; ordem completa = 4
+\end{lstlisting}
+\end{minipage}
+
+\noindent
+\begin{minipage}[t]{0.5\linewidth}\centering\scriptsize
+\vspace{0pt}
+\captionof{table}{Parte D: reduzida vs completa (aula 2).}\label{tab:D}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcc}\hline
+ & Reduzida & Completa\\\hline
+Observador & $L_r=[15\;7.650\;12.82]^T$ & $\{-5,-5,-5,-5\}$\\
+Integradores & 3 & 4\\
+$\max|u|$ [N$\cdot$m] & \textbf{10.52} & 14.81\\\hline
+\multicolumn{3}{l}{$K=[-6.041\;\;-7.342\;\;-50.12\;\;-16.01]$}\\\hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\centering
+\vspace{0pt}
+\includegraphics[width=\linewidth]{img/bola-na-viga.pdf}
+\captionof{figure}{Parte D: real, reduzida e completa.}\label{fig:D}
+\end{minipage}
+
+\section*{Pense nisto}
+\begin{lstlisting}[language=MatlabSec, caption={Respostas Q4.}, label={lst:Q4}]
+%% Q4.1 Porque e que o observador da bola-na-viga tem ordem 3?
+% R: O observador tem ordem 3 porque estamos a medir apenas a posição da bola (x1), logo é necessário estimar as outras três variáveis de estado (x2, x3 e x4).     
+%% Q4.2 No codigo do ano passado o observador usava Lr*(Aab*xb - Aab*xb_hat). Porque e que isso nao se pode implementar num sistema real?
+% R: Porque em um sistema real, não temos acesso direto ao estado real (xb) para calcular a diferença com o estado estimado (xb_hat). 
+%% Q4.3 Comparado com a aula 2, o que ganhamos e o que perdemos?
+% R: Ganhamos uma redução na ordem do observador, o que pode levar a um menor esforço de controle e menos complexidade computacional. 
+%    Perdemos a filtragem do ruído por integradores.
+\end{lstlisting}
+% =====================================================================
+% Ex 5
+% =====================================================================
+\normalsize
 \chapter{Ex 5: pêndulo invertido num carrinho (Webots)}
 
-\noindent $z=[\theta\;\;x\;\;\dot\theta\;\;\dot x]^T$, $y=[\theta\;\;x]^T$ ($x_a=[\theta\;\;x]^T$, $x_b=[\dot\theta\;\;\dot x]^T$), $T=10$~ms, com $\ddot\theta=20.60\,\theta-u$ e $\ddot x=-0.49\,\theta+0.5\,u$. Com $x_1=\theta$, $x_2=x$, $x_3=\dot\theta$, $x_4=\dot x$:
-\[
-\dot x_1=x_3,\quad \dot x_2=x_4,\quad \dot x_3=20.60\,x_1-u,\quad \dot x_4=-0.49\,x_1+0.5\,u,
-\]
-\[
-A=\bm{0&0&1&0\\0&0&0&1\\20.60&0&0&0\\-0.49&0&0&0},\quad B=\bm{0\\0\\-1\\0.5},\quad C=\bm{1&0&0&0\\0&1&0&0}.
-\]
+\section*{À mão}
 
 \noindent\textbf{W1) Partição e ganho $L$:}
 \[
-\Aaa=\bm{0&0\\0&0},\ \Aab=\bm{1&0\\0&1},\ \Ba=\bm{0\\0},\ \Aba=\bm{20.60&0\\-0.49&0},\ \Abb=\bm{0&0\\0&0},\ \Bb=\bm{-1\\-0.5}.
+\Aaa=0_{2\times2},\ \Aab=I_2,\ \Ba=\bm{0\\0},\ \Aba=\bm{20.60&0\\-0.49&0},\ \Abb=0_{2\times2},\ \Bb=\bm{-1\\0.5}.
 \]
-Com $L=\bm{l_1&l_2\\l_3&l_4}$: $\det(sI-\Abb+L\Aab)=\det(sI_2+L)=s^2+(l_1+l_4)s+(l_1l_4-l_2l_3)\overset{!}{=}s^2+20s+100$, isto é, $l_1+l_4=20$ e $l_1l_4-l_2l_3=100$: há infinitas soluções, por exemplo $L=10\,I_2$. Não é preciso Ackermann, porque $L$ entra diretamente no polinómio e a solução não é única.
+Como $\Abb-L\Aab=-L$: $\det(sI_2+L)=s^2+(l_1+l_4)s+(l_1l_4-l_2l_3)\overset{!}{=}s^2+20s+100$, isto é, $l_1+l_4=20$ e $l_1l_4-l_2l_3=100$. Há infinitas soluções; a mais simples (diagonal, erros desacoplados) é $L=10\,I_2$. Não é preciso Ackermann: os polos de $-L$ leem-se diretamente e, com 2 saídas, $L$ não é único.
 
 \medskip
 \noindent\textbf{W2) Matrizes do observador:}
 \[
-\begin{aligned}
-\At&=\Abb-L\Aab=-L=\bm{-10&0\\0&-10},\\
-\Bt&=\At L+\Abb-L\Aaa=\bm{-100&0\\-0&-100},\\
-\Ft&=\Bb-L\Ba=\bm{10\\5}.
-\end{aligned}
+\At=-L=\bm{-10&0\\0&-10},\;\;
+\Ft=\Bb-L\Ba=\bm{-1\\0.5},\;\;
+\Bt=\At L+\Aba=\bm{-79.40&0\\-0.49&-100}.
 \]
 
+\section*{Webots}
+
+\begin{lstlisting}[language=MatlabSec, caption={W1--W3 em observador\_carrinho.m (atualização de $\eta$ por Euler).}, label={lst:W}]
+L    = [10 0; 0 10];                                      % W1
+Atil = Abb - L*Aab;   Btil = Atil*L + Aba - L*Aaa;   Ftil = Bb - L*Ba;   % W2
+eta  = eta + T*(Atil*eta + Btil*y + Ftil*u);              % W3
+\end{lstlisting}
+
+\noindent Ensaio de 50~s com um empurrão em cada fase: o pêndulo equilibrou-se e recuperou sempre ($|\theta|$ até $\approx39^\circ$). Métricas de \texttt{resultados\_carrinho.mat}, só nos períodos sem empurrão. A derivada numérica tem RMSE $\approx13\times$ o da reduzida e $u$ treme $\approx8\times$ mais; a ordem completa é a menos ruidosa, mas a mais lenta a recuperar do empurrão (carrinho até $-0.93$~m). Mesmas conclusões do Ex~2.
+
+\vspace{4pt}
+\noindent
+\begin{minipage}[t]{0.5\linewidth}\small
+\section*{Pense nisto}
+\begin{lstlisting}[language=MatlabSec, caption={Respostas Q5.}, label={lst:Q5}]
+%% Q5.1 Com L = 10*I, xhat_b = eta + 10*y é uma "derivada filtrada" de y. Porque treme menos do que (y_k-y_{k-1})/T?
+% R: O observador com L = 10*I atua como um filtro passa-baixo. A derivada numérica (y_k - y_{k-1})/T amplifica o ruído presente na medição y.
+%% Q5.2 E se aumentar L para 100*I? Prever e depois testar no Webots.
+% R: Com L = 100*I, o observador irá filtrar muito menos o ruído, resultando em estimativas mais ruidosas.
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\centering\scriptsize
+\vspace{0pt}
+\captionof{table}{Webots com ruído (sem empurrão).}\label{tab:W}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcc}\hline
+Estimador & RMSE $\hat{\dot\theta}$ [rad/s] & std$(u)$ [N]\\\hline
+1: reduzida ($L=10I$) & 0.042 & 1.2\\
+2: completa           & \textbf{0.010} & \textbf{0.45}\\
+3: derivada numérica  & 0.54  & 9.2\\\hline
+\multicolumn{3}{l}{Sem ruído (reduzida): 0.002 rad/s; 0.40 N.}\\
+\end{tabular}
+\end{minipage}
 
 \end{document}

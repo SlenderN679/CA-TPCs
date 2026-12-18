@@ -1,0 +1,161 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+
+WorldInfo {
+  info [
+    "Filtro de Kalman - Aula 2 (LQG)"
+    "Pendulo invertido num carrinho: mede-se x e theta com ruido; o filtro de Kalman estima os 4 estados e u = -K*x^."
+    "Teclas 1/2/3/4: Luenberger rapido / Kalman q pequeno / Kalman q grande / Kalman q medio. D: empurrao."
+  ]
+  title "Kalman aula 2 - LQG no carrinho-pendulo"
+  basicTimeStep 10
+}
+Viewpoint {
+  orientation -0.12 0.12 0.985 1.585
+  position 0 -3.1 0.95
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 8 4
+  floorAppearance PBRAppearance {
+    baseColor 0.22 0.24 0.28
+    roughness 1
+    metalness 0
+  }
+}
+Robot {
+  children [
+    Pose {
+      translation 0 0 0.04
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.75 0.75 0.75
+            roughness 0.4
+            metalness 0
+          }
+          geometry Box {
+            size 6 0.06 0.02
+          }
+        }
+      ]
+    }
+    SliderJoint {
+      jointParameters JointParameters {
+        axis 1 0 0
+        minStop -2.8
+        maxStop 2.8
+      }
+      device [
+        LinearMotor {
+          name "cart motor"
+          maxForce 60
+        }
+        PositionSensor {
+          name "cart sensor"
+        }
+      ]
+      endPoint DEF CART Solid {
+        translation 0 0 0.1
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.16 0.55 0.85
+              roughness 0.5
+              metalness 0
+            }
+            geometry Box {
+              size 0.3 0.2 0.1
+            }
+          }
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              position 0.1
+              axis 0 1 0
+              anchor 0 0 0.05
+            }
+            device [
+              PositionSensor {
+                name "pole sensor"
+              }
+            ]
+            endPoint DEF POLE Solid {
+              translation 0 0 0.05
+              rotation 0 1 0 0.1
+              children [
+                Pose {
+                  translation 0 0 0.25
+                  children [
+                    Shape {
+                      appearance PBRAppearance {
+                        baseColor 0.9 0.9 0.9
+                        roughness 0.5
+                        metalness 0
+                      }
+                      geometry Cylinder {
+                        height 0.5
+                        radius 0.01
+                      }
+                    }
+                  ]
+                }
+                Pose {
+                  translation 0 0 0.5
+                  children [
+                    Shape {
+                      appearance PBRAppearance {
+                        baseColor 0.9 0.3 0.2
+                        roughness 0.5
+                        metalness 0
+                      }
+                      geometry Sphere {
+                        radius 0.04
+                      }
+                    }
+                  ]
+                }
+              ]
+              name "pole"
+              boundingObject Pose {
+                translation 0 0 0.5
+                children [
+                  Sphere {
+                    radius 0.04
+                  }
+                ]
+              }
+              physics Physics {
+                density -1
+                mass 0.1
+                centerOfMass [
+                  0 0 0.5
+                ]
+                inertiaMatrix [
+                  1e-05 1e-05 1e-05
+                  0 0 0
+                ]
+              }
+            }
+          }
+        ]
+        name "cart"
+        boundingObject Box {
+          size 0.3 0.2 0.1
+        }
+        physics Physics {
+          density -1
+          mass 2
+        }
+      }
+    }
+  ]
+  name "carrinho"
+  controller "kalman_carrinho"
+  supervisor TRUE
+}

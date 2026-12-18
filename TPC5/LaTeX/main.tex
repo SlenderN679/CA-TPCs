@@ -1,0 +1,394 @@
+\documentclass[12pt]{report}
+\usepackage{./sty/dissert}% style
+\usepackage{comment}
+\usepackage{hyperref}
+\usepackage[acronym]{glossaries}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{lmodern}
+\usepackage[portuguese]{babel}
+\usepackage{indentfirst}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+
+\definecolor{titulo}{RGB}{0,70,120}       % cor dos títulos
+\definecolor{corEstado}{RGB}{0,90,180}    % azul: variáveis de estado
+\definecolor{corEntrada}{RGB}{200,80,0}   % laranja: entradas
+\newcommand{\xs}[1]{\textcolor{corEstado}{x_{#1}}}
+\newcommand{\us}[1]{\textcolor{corEntrada}{u_{#1}}}
+
+% cores do editor do MATLAB
+\definecolor{mlKeyword}{RGB}{14,0,255}
+\definecolor{mlComment}{RGB}{34,139,34}
+\definecolor{mlString}{RGB}{167,9,245}
+
+\lstdefinelanguage{MatlabSec}[]{Matlab}{%
+    morecomment=[l][\color{mlComment}\bfseries]{\%\%}%   % secções: verde a negrito
+}
+\lstdefinestyle{codigo}{
+    basicstyle=\ttfamily\scriptsize\color{black},
+    columns=fullflexible,
+    keepspaces=true,
+    keywordstyle=\color{mlKeyword},        % sem negrito, como no MATLAB
+    commentstyle=\color{mlComment},        % sem itálico
+    stringstyle=\color{mlString},
+    numbers=left, numberstyle=\tiny\color{gray}, numbersep=4pt,
+    frame=single,
+    framesep=2pt,
+    aboveskip=4pt, belowskip=2pt,
+    xleftmargin=2pt, xrightmargin=2pt,
+    rulecolor=\color{gray!40},
+    backgroundcolor=\color{white},         % fundo branco, como o editor
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=2,
+    captionpos=b,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+             {ã}{{\~a}}1 {õ}{{\~o}}1 {ç}{{\c{c}}}1 {â}{{\^a}}1 {ê}{{\^e}}1
+}
+\lstset{style=codigo}
+\captionsetup[lstlisting]{skip=2pt}
+
+% saida da Command Window: sem cores, colunas fixas para alinhar as tabelas
+\lstdefinestyle{saida}{
+    language={}, basicstyle=\ttfamily\tiny, columns=fixed, keepspaces=true,
+    numbers=none, frame=single, framesep=2pt, rulecolor=\color{gray!40},
+    backgroundcolor=\color{gray!6}, aboveskip=4pt, belowskip=2pt,
+    xleftmargin=2pt, xrightmargin=2pt, breaklines=true, captionpos=b,
+    showstringspaces=false
+}
+
+% Portuguese names
+\renewcommand{\lstlistingname}{Código}
+\renewcommand{\lstlistlistingname}{Lista de Códigos}
+\hypersetup{
+    colorlinks,
+    linkcolor={black!50!black},
+    citecolor={black!50!black},
+    urlcolor={black!80!black},
+    pdftitle={TPC: Filtro de Kalman (Aula 1)},
+    pdfauthor={Nuno Costa PG63901, Fábio Alves PG63877},
+    pdfdisplaydoctitle=true
+}
+\titleclass{\chapter}{straight}   % chapter no longer starts a new page
+
+\titleformat{\chapter}{\Large}{\thechapter.}{16pt}{\Large\textbf}
+\titlespacing*{\chapter}{0pt}{10pt}{6pt}   % space before / after
+\renewcommand{\figurename}{Figura}
+\titleformat*{\section}{\bfseries}
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+
+% atalhos de notação
+\newcommand{\bm}[1]{\begin{bmatrix}#1\end{bmatrix}}
+\newcommand{\Aaa}{A_{aa}}\newcommand{\Aab}{A_{ab}}
+\newcommand{\Aba}{A_{ba}}\newcommand{\Abb}{A_{bb}}
+\newcommand{\Ba}{B_{a}}\newcommand{\Bb}{B_{b}}
+\newcommand{\At}{\tilde A}\newcommand{\Bt}{\tilde B}\newcommand{\Ft}{\tilde F}
+%
+\makeglossaries%
+ % ------------------- Document -----------------------------------------------------
+\begin{document}
+
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+%
+\setlength{\headheight}{28pt}
+\pagestyle{fancy}
+\fancyhf{}
+
+% ---- Header ----
+\fancyhead[L]{\includegraphics[height=0.8cm]{img/logo.png}}
+\fancyhead[C]{Filtro de Kalman (Hands-on: Aula 1)}
+\fancyhead[R]{CA - MEEIC}
+
+% ---- Footer (rodapé) ----
+\fancyfoot[L]{Nuno Costa PG63901}
+\fancyfoot[C]{Página \thepage\ de \pageref{LastPage}}
+\fancyfoot[R]{Fábio Alves PG63877}
+
+% ---- Lines ----
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+% --------------TRABALHO------------------
+\pagenumbering{arabic}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\captionsetup{font=small,skip=3pt}\setlength{\textfloatsep}{5pt}\setlength{\floatsep}{5pt}\setlength{\intextsep}{5pt}\setlength{\parskip}{1pt}
+
+% =====================================================================
+% Ex 1
+% =====================================================================
+\normalsize
+\chapter{Sala fechada, um termómetro}
+
+\section*{À mão}
+\noindent\textbf{1) Média das 10 medidas:}
+\[
+\bar y=\frac{16.2+13.9+15.6+17.1+12.8+14.6+15.9+13.5+16.4+14.8}{10}=15.08~^\circ\text{C}
+\]
+\noindent\textbf{2) Média recursiva} $\hat x_k=\hat x_{k-1}+\frac1k(y_k-\hat x_{k-1})$\textbf{, $k=1,2,3$:}
+\[
+\begin{aligned}
+\hat x_1&=\hat x_0+1\,(y_1-\hat x_0)=16.2~^\circ\text{C}\\
+\hat x_2&=16.2+\tfrac12(13.9-16.2)=15.05~^\circ\text{C}\\
+\hat x_3&=15.05+\tfrac13(15.6-15.05)=15.233~^\circ\text{C}
+\end{aligned}
+\qquad
+\bar y_3=\frac{16.2+13.9+15.6}{3}=15.233~^\circ\text{C}~\checkmark
+\]
+\noindent\textbf{3) Variância e desvio-padrão ao fim de 10 medidas} ($R=\sigma^2=4~^\circ\text{C}^2$):
+\[
+P_{10}=\frac{R}{10}=\frac{4}{10}=0.4~^\circ\text{C}^2,\qquad \sigma_{10}=\sqrt{P_{10}}=\sqrt{0.4}\approx0.632~^\circ\text{C}
+\]
+\noindent\textbf{4) Peso da medida nova:} o filtro já acumula cada vez mais medidas anteriores ($P_{k-1}=R/(k-1)$ cada vez menor), logo cada medida nova tem menor peso relativo:
+\[
+L_k=\frac{P_{k-1}}{P_{k-1}+R}=\frac{R/(k-1)}{R/(k-1)+R}=\frac{1}{k}
+\]
+
+\section*{MATLAB (Parte A)}
+\begin{lstlisting}[language=MatlabSec, caption={TODO A1: média recursiva.}, label={lst:A}]
+L = 1/k;                  
+x = x + L*(y(k) - x);         
+P = R/k;                      
+\end{lstlisting}
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[style=saida, caption={Execução: \texttt{kalman\_aula1\_students('A')}}, label={lst:outA}]
+Ex 1 - sala fechada, um termometro (sigma = 2 -> R = 4)
+   k    y_k      L_k     x^_k      P_k   P_{k-1}/(P_{k-1}+R)
+   1   16.2   1.0000   16.200    4.000   1.0000
+   2   13.9   0.5000   15.050    2.000   0.5000
+   3   15.6   0.3333   15.233    1.333   0.3333
+   4   17.1   0.2500   15.700    1.000   0.2500
+   5   12.8   0.2000   15.120    0.800   0.2000
+   6   14.6   0.1667   15.033    0.667   0.1667
+   7   15.9   0.1429   15.157    0.571   0.1429
+   8   13.5   0.1250   14.950    0.500   0.1250
+   9   16.4   0.1111   15.111    0.444   0.1111
+  10   14.8   0.1000   15.080    0.400   0.1000
+  Media das 10 medidas = 15.080  (a media recursiva da o mesmo)
+  L_k = 1/k = P_{k-1}/(P_{k-1}+R): a estimativa fica mais certa, a medida nova pesa menos.
+\end{lstlisting}
+\end{minipage}
+
+\noindent
+\begin{minipage}[c]{0.5\linewidth}\small
+O MATLAB confirma as contas à mão: $\hat x_3=15.233$, $\hat x_{10}=15.080$ (a média) e $P_{10}=0.400$.
+
+A média recursiva é o filtro de Kalman com $A_d=1$, $B_d=0$ e $Q=0$: a estimativa fica cada vez mais certa e a medida nova pesa cada vez menos.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\linewidth}\centering
+\includegraphics[width=\linewidth]{img/Ex 1 - termometro.pdf}
+\captionof{figure}{Ex 1: estimativa, $\pm2\sigma$ e ganho $L_k$.}\label{fig:ex1}
+\end{minipage}
+
+% =====================================================================
+% Ex 2
+% =====================================================================
+\normalsize
+\chapter{Fusão de dois sensores}
+
+\section*{À mão}
+\noindent\textbf{1) Variâncias:}\quad
+$R_1=\sigma_1^2=0.1^2=0.01~\text{m}^2,\qquad R_2=\sigma_2^2=0.05^2=0.0025~\text{m}^2$
+
+\noindent\textbf{2) Peso da medida nova, estimativa e variância:}
+\[
+\begin{aligned}
+L&=\frac{R_1}{R_1+R_2}=\frac{0.01}{0.01+0.0025}=0.8\\
+\hat x&=y_1+L(y_2-y_1)=2.1+0.8\,(2.0-2.1)=2.02~\text{m}\\
+P&=(1-L)R_1=(1-0.8)\cdot0.01=0.002~\text{m}^2
+\end{aligned}
+\]
+\noindent\textbf{3) Verificação de $1/P=1/\sigma_1^2+1/\sigma_2^2$:}
+\[
+\frac1P=\frac1{R_1}+\frac1{R_2}\iff\frac1{0.002}=\frac1{0.01}+\frac1{0.0025}\iff500=100+400~\checkmark
+\]
+O sensor infravermelho pesa mais (4 vezes mais: 80\,\% contra 20\,\%), pois tem variância menor do que o de ultrassons.
+
+\section*{MATLAB (Parte B)}
+\noindent
+\begin{minipage}[t]{0.5\linewidth}
+\vspace{0pt}
+\begin{lstlisting}[language=MatlabSec, caption={TODO B1: fusão.}, label={lst:B}]
+x = y1;  P = R1;        % primeira medida
+L = R1/(R1 + R2);       % peso da medida nova (y2)
+x = x + L*(y2 - y1);
+P = (1 - L)*P;
+\end{lstlisting}
+
+\captionsetup{justification=centering}
+\begin{lstlisting}[style=saida, caption={Execução: \texttt{kalman\_aula1\_students('B')}}, label={lst:outB}]
+Ex 2 - fusao de dois sensores
+  sigma1^2 = R1 = 0.0100   sigma2^2 = R2 = 0.0025
+  L = peso da medida nova (y2) = ganho de Kalman
+  L = 0.800   x = 2.020 m   P = 0.0020 m^2   (desvio-padrao 0.045 m)
+  Verificacao: 1/P = 1/R1 + 1/R2 -> 500.0 = 500.0
+\end{lstlisting}
+
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\centering
+\vspace{0pt}
+\includegraphics[width=\linewidth]{img/Ex 2 - fusao.pdf}
+\captionof{figure}{Ex 2: a fusão (preto) é mais estreita do que cada sensor.}\label{fig:ex2}
+\end{minipage}
+
+% =====================================================================
+% Ex 3
+% =====================================================================
+\normalsize
+\chapter{Sala com aquecedor}
+
+\section*{À mão}
+\noindent\textbf{1) Equações de previsão e de correção:}
+\[
+\hat x_k^-=A_d\,\hat x_{k-1}+B_d\,u_{k-1},\qquad P_k^-=A_d^2\,P_{k-1}+Q
+\]
+\[
+L_k=\frac{P_k^-}{P_k^-+R},\quad \hat x_k=\hat x_k^-+L_k(y_k-\hat x_k^-),\quad P_k=(1-L_k)P_k^-
+\]
+\noindent\textbf{2) Iterações $k=1$ e $k=2$} ($A_d=0.9$, $B_d=2$, $u=1$, $Q=0.5$, $R=4$, $\hat x_0=15$, $P_0=10$), em °C e °C$^2$:
+\[
+\begin{aligned}
+\hat x_1^-&=0.9\cdot15+2\cdot1=15.5\\
+P_1^-&=0.81\cdot10+0.5=8.6\\
+L_1&=\frac{8.6}{8.6+4}=0.683\\
+\hat x_1&=15.5+0.683\,(17.0-15.5)=16.525\\
+P_1&=(1-0.683)\cdot8.6=2.726
+\end{aligned}
+\quad
+\begin{aligned}
+\hat x_2^-&=0.9\cdot16.525+2\cdot1=16.873\\
+P_2^-&=0.81\cdot2.726+0.5=2.708\\
+L_2&=\frac{2.708}{2.708+4}=0.404\\
+\hat x_2&=16.873+0.404\,(18.5-16.873)=17.530\\
+P_2&=(1-0.404)\cdot2.708=1.614
+\end{aligned}
+\]
+\noindent\textbf{Temperatura de equilíbrio do modelo:}\quad $x=0.9\,x+2\implies x=\dfrac{2}{1-0.9}=20~^\circ\text{C}$
+
+\begin{table}[H]\centering\small
+\caption{Ex 3 à mão (temperaturas em °C, variâncias em °C$^2$).}\label{tab:ex3}
+\begin{tabular}{cccccccc}\hline
+$k$ & $y_k$ & $\hat x^-_k$ & $P^-_k$ & $L_k$ & $\hat x_k$ & $P_k$\\\hline
+1 & 17.0 & 15.50 & 8.60 & 0.683 & 16.52 & 2.73\\
+2 & 18.5 & 16.87 & 2.71 & 0.404 & 17.53 & 1.62\\
+3 & 19.6 & 17.78 & 1.81 & 0.311 & 18.34 & 1.25\\\hline
+\end{tabular}
+\end{table}
+\noindent O ganho desce ($0.68\to0.40\to0.31$): o filtro confia cada vez mais na previsão.
+
+\section*{MATLAB (Parte C)}
+\begin{lstlisting}[language=MatlabSec, caption={TODO C1: previsão com $A_d$, $B_d$ e $u$.}, label={lst:C}]
+xm = Ad*x + Bd*u;             % previsao do estado (B_d*u so entra aqui)
+Pm = Ad*P*Ad' + Q;            % previsao da variancia (A_d ao quadrado)
+\end{lstlisting}
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[style=saida, caption={Execução: \texttt{kalman\_aula1\_students('C')}}, label={lst:outC}]
+Ex 3 - sala com aquecedor (A_d = 0.9, B_d = 2, u = 1, Q = 0.5, R = 4)
+   k    y_k     x^-_k    P^-_k     L_k     x^_k     P_k
+   1   17.0   15.500    8.600  0.6825   16.524    2.730
+   2   18.5   16.871    2.711  0.4040   17.529    1.616
+   3   19.6   17.776    1.809  0.3114   18.344    1.246
+  RMSE termometro = 2.32 graus | RMSE Kalman = 1.28 graus
+\end{lstlisting}
+\end{minipage}
+
+\noindent
+\begin{minipage}[c]{0.5\linewidth}\small
+Os 3 primeiros valores coincidem com a Tabela~\ref{tab:ex3}. Na simulação de 60~min, a partir dos 30~min a janela aberta faz a sala perder 0.5~°C/min e o modelo não sabe disso: o ``só modelo'' continua a subir para 20~°C, enquanto o Kalman é corrigido pelas medidas e segue a sala real. O RMSE desce de 2.32~°C (termómetro) para 1.28~°C (Kalman).
+
+
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\linewidth}\centering
+\includegraphics[width=\linewidth]{img/Ex 3 - sala.pdf}
+\captionof{figure}{Ex 3: sala real, termómetro, só modelo e Kalman.}\label{fig:ex3}
+\end{minipage}
+
+\begin{figure}[H]\centering
+\begin{subfigure}[b]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{img/Ex 3 - salaQ.pdf}\caption{$Q=0.01$ (RMSE: termómetro 2.32, Kalman 2.36~°C)}\label{fig:ex3Q}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{img/Ex 3 - salaR.pdf}\caption{$R=0.1$ (RMSE: termómetro 0.37, Kalman 0.34~°C)}\label{fig:ex3R}
+\end{subfigure}
+\caption{Ex 3 com outros valores de $Q$ e $R$.}\label{fig:ex3QR}
+\end{figure}
+
+\noindent
+\begin{minipage}[t]{0.49\linewidth}\small
+\textbf{$Q=0.01$ (Fig.~\ref{fig:ex3Q}):} o filtro confia demais no modelo. $P$ desce depressa ($P_3=0.895$ contra 1.25) e $L$ fica pequeno ($L_3=0.22$ contra 0.31). Depois de a janela abrir, o Kalman fica colado ao ``só modelo'' e o erro cresce até $\approx4$~°C: o RMSE do Kalman (2.36~°C) fica pior do que o do próprio termómetro (2.32~°C).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\small
+\textbf{$R=0.1$ (Fig.~\ref{fig:ex3R}):} o filtro confia muito no termómetro ($L\approx0.85$--0.99) e a estimativa segue as medidas quase ponto a ponto, incluindo o aquecimento e a janela. Na simulação o valor de \texttt{R} muda também o ruído real do termómetro ($\sigma=\sqrt{0.1}\approx0.32$~°C), por isso as medidas são boas e o Kalman pouco ganha (0.34 contra 0.37~°C). Com um termómetro mau ($\sigma=2$~°C) e o filtro a usar $R=0.1$, a estimativa ficaria tão ruidosa como as medidas.
+\end{minipage}
+
+% =====================================================================
+% Webots
+% =====================================================================
+\normalsize
+\chapter{Webots: carro com GPS (gelo e túnel)}
+
+\section*{À mão}
+\vspace{-1.6\baselineskip}
+\[\begin{alignedat}{2}
+&\hat x^-_k=\hat x_{k-1}+T\,u_{k-1} &\qquad &P^-_k=P_{k-1}+Q\\
+&Q=(\sigma_vT)^2=(0.5\cdot0.01)^2=2.5\times10^{-5}~\text{m}^2 &\qquad &R=0.15^2=0.0225~\text{m}^2\\
+&\Delta P=10\,Q=2.5\times10^{-4}~\text{m}^2\ (\approx1\,\%\ \text{de}\ R) &\qquad &L=\frac{P^-_k}{P^-_k+R},\ \ P_k=(1-L)P^-_k
+\end{alignedat}\]
+\noindent Entre GPS $P$ sobe $10Q$ e desce a cada correção (dente de serra). No gelo erra o \textbf{modelo} (o carro anda metade do comandado); o GPS, ruidoso mas centrado no real, puxa a estimativa para trás a cada medida.
+
+\section*{Webots}
+\begin{lstlisting}[language=MatlabSec, caption={TODO W1 e W2 em kalman\_carro.m.}, label={lst:W}]
+if haGPS                      % W2: correcao, so quando ha GPS
+    L = P/(P + R);  xh = xh + L*(y - xh);  P = (1 - L)*P;
+else
+    L = 0;
+end
+xh = xh + T*u;  P = P + Q;    % W1: previsao (A_d = 1, B_d = T)
+\end{lstlisting}
+
+\begin{figure}[H]\centering
+\begin{subfigure}[b]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{img/We.png}\caption{$R$ certo}\label{fig:wcerto}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{img/We_noG.png}\caption{túnel (tecla G)}\label{fig:wtunel}
+\end{subfigure}\\[4pt]
+\begin{subfigure}[b]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{img/We_Rp.png}\caption{$R$ muito pequeno}\label{fig:wRp}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{img/We_Rg.png}\caption{$R$ muito grande}\label{fig:wRg}
+\end{subfigure}
+\caption{Webots: posição, erro e $2\sigma=2\sqrt P$ nos quatro casos.}\label{fig:webots}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Webots: resumo dos quatro casos.}\label{tab:webots}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}l c c X@{}}\hline
+\textbf{Caso} & $\boldsymbol{L}$ & $\boldsymbol{2\sigma}$ \textbf{(m)} & \textbf{Comportamento do Kalman}\\\hline
+$R$ certo (\ref{fig:wcerto}) & $\approx0.1$ & 0.10 & Dente de serra. No gelo fica a 0.1--0.2~m do real; o ``só modelo'' afasta-se $\approx1$~m.\\
+Túnel (\ref{fig:wtunel}) & 0 & $0.10\to0.31$ & Sem GPS segue o ``só modelo''; $P$ cresce linearmente com $Q$.\\
+$R$ pequeno (\ref{fig:wRp}) & $\approx1$ & 0.03 & Salta para cada GPS: segue o real, mas com o ruído do GPS ($\pm0.3$~m).\\
+$R$ grande (\ref{fig:wRg}) & $\approx0$ & até 0.33 & Ignora o GPS e fica igual ao ``só modelo''; no gelo erra mais de 0.6~m. A queda de $2\sigma$ em $t\approx110$~s vem de a tecla R passar por ``$R$ pequeno''.\\\hline
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Conclusões.}\small
+\begin{itemize}[leftmargin=*]\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\topsep}{0pt}
+\item \textbf{$\boldsymbol{R}$ define em quem o filtro confia:} $R$ pequeno $\Rightarrow$ confia no GPS (ruidoso); $R$ grande $\Rightarrow$ confia no modelo (falha no gelo). O $R$ certo equilibra os dois.
+\item \textbf{A barra $\boldsymbol{\pm2\sigma}$ no túnel está certa nas contas}, $P\approx0.0025+800\,Q=0.0225~\text{m}^2\Rightarrow2\sigma\approx0.30$~m~\checkmark, \textbf{mas é otimista}: o erro real chega a $\approx1$~m. $Q$ modela um erro aleatório (cresce com $\sqrt n$); o gelo é um erro sistemático (cresce com $n$).
+\end{itemize}
+
+\end{document}

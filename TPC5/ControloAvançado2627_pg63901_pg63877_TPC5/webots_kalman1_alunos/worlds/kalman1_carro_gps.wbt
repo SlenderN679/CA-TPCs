@@ -1,0 +1,164 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+
+WorldInfo {
+  info [
+    "Filtro de Kalman - Aula 1"
+    "Carro numa linha com GPS ruidoso (10 Hz). Modelo: x_k = x_{k-1} + T*u_{k-1}. Zona de gelo: o carro anda mais devagar do que o comando."
+    "Teclas: G liga/desliga o GPS (tunel) | R muda o R usado no filtro (certo / muito pequeno / muito grande)."
+  ]
+  title "Kalman aula 1 - carro com GPS"
+  basicTimeStep 10
+}
+Viewpoint {
+  orientation -0.1 0.1 0.99 1.58
+  position -0.3 -7.2 1.7
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 8 3
+  floorAppearance PBRAppearance {
+    baseColor 0.22 0.24 0.28
+    roughness 1
+    metalness 0
+  }
+}
+Pose {
+  translation -1 0 0.002
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.6 0.85 1
+        roughness 0.1
+        metalness 0
+      }
+      geometry Box {
+        size 1 1.2 0.004
+      }
+    }
+  ]
+}
+Robot {
+  children [
+    Pose {
+      translation 0 0 0.03
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.75 0.75 0.75
+            roughness 0.4
+            metalness 0
+          }
+          geometry Box {
+            size 6.6 0.05 0.02
+          }
+        }
+      ]
+    }
+    SliderJoint {
+      jointParameters JointParameters {
+        axis 1 0 0
+        minStop -0.6
+        maxStop 5.9
+      }
+      device [
+        LinearMotor {
+          name "motor"
+          maxVelocity 2
+          maxForce 200
+        }
+        PositionSensor {
+          name "sensor"
+        }
+      ]
+      endPoint DEF CARRO Solid {
+        translation -2.5 0 0.11
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.16 0.45 0.85
+              roughness 0.5
+              metalness 0
+            }
+            geometry Box {
+              size 0.4 0.24 0.14
+            }
+          }
+          Pose {
+            translation 0.05 0 0.11
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.85 0.9 1
+                  roughness 0.3
+                  metalness 0
+                }
+                geometry Box {
+                  size 0.2 0.2 0.08
+                }
+              }
+            ]
+          }
+        ]
+        name "carro"
+        boundingObject Box {
+          size 0.4 0.24 0.14
+        }
+        physics Physics {
+          density -1
+          mass 2
+        }
+      }
+    }
+  ]
+  name "carro_gps"
+  controller "kalman_carro"
+  supervisor TRUE
+}
+DEF GPS_MARK Pose {
+  translation -2.5 0 0.55
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 1 0.2 0.2 roughness 0.5 metalness 0 transparency 0 }
+      geometry Sphere { radius 0.07 subdivision 2 }
+    }
+  ]
+}
+DEF ODO_MARK Pose {
+  translation -2.5 0 0.75
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.6 0.6 0.6 roughness 0.5 metalness 0 transparency 0 }
+      geometry Sphere { radius 0.07 subdivision 2 }
+    }
+  ]
+}
+DEF KF_MARK Pose {
+  translation -2.5 0 0.95
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.1 0.8 0.2 roughness 0.5 metalness 0 transparency 0 }
+      geometry Sphere { radius 0.07 subdivision 2 }
+    }
+  ]
+}
+DEF KF_BAND Pose {
+  translation -2.5 0 0.95
+  children [
+    DEF KF_BAND_T Transform {
+      scale 0.3 1 1
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.1 0.8 0.2 roughness 0.5 metalness 0 transparency 0.6 }
+          geometry Box { size 1 0.1 0.06 }
+        }
+      ]
+    }
+  ]
+}
